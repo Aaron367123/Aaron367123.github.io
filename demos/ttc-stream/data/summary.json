@@ -1,0 +1,311 @@
+{
+ "attribution": "Contains information licensed under the Open Government Licence – Toronto. Vehicle data © Toronto Transit Commission, via the UmoIQ (NextBus) public feed.",
+ "generated": "2026-12-01 09:07",
+ "coverage": {
+  "first": "Wed Nov 25 10:39",
+  "last": "Wed Nov 25 22:56",
+  "hours": 12.3,
+  "snapshots": 2210,
+  "reports": 2763246,
+  "vehicles": 1748,
+  "routes": 188,
+  "headways": 529820,
+  "bunched": 34570,
+  "bunching_rate": 0.0652,
+  "gapped_rate": 0.1165,
+  "cv": 0.9268
+ },
+ "by_hour": [
+  {
+   "hour": 11,
+   "n": 18521,
+   "rate": 0.0435,
+   "gapped": 0.1071,
+   "cv": 0.7999
+  },
+  {
+   "hour": 12,
+   "n": 44066,
+   "rate": 0.0479,
+   "gapped": 0.0862,
+   "cv": 0.5912
+  },
+  {
+   "hour": 13,
+   "n": 44953,
+   "rate": 0.0535,
+   "gapped": 0.0859,
+   "cv": 0.6617
+  },
+  {
+   "hour": 14,
+   "n": 47425,
+   "rate": 0.0569,
+   "gapped": 0.0905,
+   "cv": 0.6183
+  },
+  {
+   "hour": 15,
+   "n": 50558,
+   "rate": 0.075,
+   "gapped": 0.1176,
+   "cv": 0.7398
+  },
+  {
+   "hour": 16,
+   "n": 52008,
+   "rate": 0.0765,
+   "gapped": 0.1306,
+   "cv": 0.9557
+  },
+  {
+   "hour": 17,
+   "n": 49993,
+   "rate": 0.0838,
+   "gapped": 0.1434,
+   "cv": 1.0602
+  },
+  {
+   "hour": 18,
+   "n": 53430,
+   "rate": 0.0971,
+   "gapped": 0.1454,
+   "cv": 1.6019
+  },
+  {
+   "hour": 19,
+   "n": 48373,
+   "rate": 0.0758,
+   "gapped": 0.1523,
+   "cv": 0.8985
+  },
+  {
+   "hour": 20,
+   "n": 42810,
+   "rate": 0.0555,
+   "gapped": 0.1221,
+   "cv": 0.7521
+  },
+  {
+   "hour": 21,
+   "n": 41992,
+   "rate": 0.0452,
+   "gapped": 0.0928,
+   "cv": 0.7023
+  },
+  {
+   "hour": 22,
+   "n": 35691,
+   "rate": 0.0408,
+   "gapped": 0.102,
+   "cv": 0.573
+  }
+ ],
+ "worst_routes": [
+  {
+   "route": "984",
+   "title": "984-Sheppard West Express",
+   "mode": "express bus",
+   "n": 575,
+   "rate": 0.1583,
+   "cv": 1.5112,
+   "median_headway_min": 9.9083,
+   "color": "#facc15"
+  },
+  {
+   "route": "503",
+   "title": "503-Kingston Rd",
+   "mode": "streetcar",
+   "n": 9038,
+   "rate": 0.1563,
+   "cv": 1.2079,
+   "median_headway_min": 6.0692,
+   "color": "#5eead4"
+  },
+  {
+   "route": "100",
+   "title": "100-Flemingdon Park",
+   "mode": "bus",
+   "n": 5025,
+   "rate": 0.1363,
+   "cv": 2.7452,
+   "median_headway_min": 6.6733,
+   "color": "#f472b6"
+  },
+  {
+   "route": "52",
+   "title": "52-Lawrence West",
+   "mode": "bus",
+   "n": 15109,
+   "rate": 0.1314,
+   "cv": 1.0223,
+   "median_headway_min": 7.24,
+   "color": "#a3e635"
+  },
+  {
+   "route": "504",
+   "title": "504-King",
+   "mode": "streetcar",
+   "n": 10788,
+   "rate": 0.1295,
+   "cv": 1.5959,
+   "median_headway_min": 5.5,
+   "color": "#60a5fa"
+  },
+  {
+   "route": "960",
+   "title": "960-Steeles West Express",
+   "mode": "express bus",
+   "n": 4936,
+   "rate": 0.1293,
+   "cv": 1.1098,
+   "median_headway_min": 8.4258,
+   "color": "#fb923c"
+  },
+  {
+   "route": "165",
+   "title": "165-Weston Rd North",
+   "mode": "bus",
+   "n": 9078,
+   "rate": 0.1223,
+   "cv": 0.9375,
+   "median_headway_min": 8.035,
+   "color": "#2dd4bf"
+  },
+  {
+   "route": "84",
+   "title": "84-Sheppard West",
+   "mode": "bus",
+   "n": 7046,
+   "rate": 0.1164,
+   "cv": 0.855,
+   "median_headway_min": 7.5908,
+   "color": "#93c5fd"
+  },
+  {
+   "route": "24",
+   "title": "24-Victoria Park",
+   "mode": "bus",
+   "n": 8981,
+   "rate": 0.1136,
+   "cv": 1.0206,
+   "median_headway_min": 8.0767,
+   "color": "#38bdf8"
+  },
+  {
+   "route": "96",
+   "title": "96-Wilson",
+   "mode": "bus",
+   "n": 10233,
+   "rate": 0.1125,
+   "cv": 1.2257,
+   "median_headway_min": 9.035,
+   "color": "#60a5fa"
+  },
+  {
+   "route": "102",
+   "title": "102-Markham Rd",
+   "mode": "bus",
+   "n": 10505,
+   "rate": 0.1118,
+   "cv": 0.8321,
+   "median_headway_min": 7.8833,
+   "color": "#facc15"
+  },
+  {
+   "route": "47",
+   "title": "47-Lansdowne",
+   "mode": "bus",
+   "n": 2470,
+   "rate": 0.1105,
+   "cv": 1.0064,
+   "median_headway_min": 9.3283,
+   "color": "#60a5fa"
+  }
+ ],
+ "by_mode": [
+  {
+   "mode": "bus",
+   "routes": 142,
+   "n": 427100,
+   "rate": 0.0611
+  },
+  {
+   "mode": "streetcar",
+   "routes": 10,
+   "n": 61047,
+   "rate": 0.093
+  },
+  {
+   "mode": "express bus",
+   "routes": 28,
+   "n": 41668,
+   "rate": 0.0674
+  },
+  {
+   "mode": "night",
+   "routes": 1,
+   "n": 5,
+   "rate": 0.0
+  }
+ ],
+ "corridors": [
+  {
+   "route": "503-Kingston Rd",
+   "dir": "West",
+   "corridor": "King St West",
+   "n": 1455,
+   "rate": 0.2137
+  },
+  {
+   "route": "165-Weston Rd North",
+   "dir": "West",
+   "corridor": "Barmac Dr",
+   "n": 233,
+   "rate": 0.2103
+  },
+  {
+   "route": "165-Weston Rd North",
+   "dir": "West",
+   "corridor": "Steeles Ave West",
+   "n": 233,
+   "rate": 0.206
+  },
+  {
+   "route": "501-Queen",
+   "dir": "East",
+   "corridor": "Eastern Ave",
+   "n": 228,
+   "rate": 0.193
+  },
+  {
+   "route": "165-Weston Rd North",
+   "dir": "West",
+   "corridor": "Weston Rd",
+   "n": 1677,
+   "rate": 0.192
+  },
+  {
+   "route": "96-Wilson",
+   "dir": "West",
+   "corridor": "Albion Rd",
+   "n": 324,
+   "rate": 0.1914
+  },
+  {
+   "route": "503-Kingston Rd",
+   "dir": "East",
+   "corridor": "Queen St East",
+   "n": 986,
+   "rate": 0.1876
+  },
+  {
+   "route": "52-Lawrence West",
+   "dir": "East",
+   "corridor": "Lawrence Ave West",
+   "n": 4642,
+   "rate": 0.1833
+  }
+ ],
+ "min_route_n": 300
+}

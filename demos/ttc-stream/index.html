@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTC Bus Bunching Replay</title>
+<meta name="description" content="Replay of recorded TTC vehicle positions with bunched pairs highlighted, plus bunching rate by hour and route.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root {
+    --bg: #0b1322; --surface: #111b2e; --surface-2: #16223a; --border: #1f2c45;
+    --text: #a9b6cb; --heading: #e6edf7; --muted: #6f7f99; --accent: #5eead4; --accent-ink: #0b1322;
+    --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .18); --bar: #5eead4; --bar-2: #2c4a5a;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f8fb; --surface: #ffffff; --surface-2: #eef2f7; --border: #dbe3ee;
+    --text: #3b4a61; --heading: #0f1b2d; --muted: #6b7a90; --accent: #0f766e; --accent-ink: #ffffff;
+    --warn: #c2410c; --warn-soft: rgba(194, 65, 12, .14); --bar: #0f766e; --bar-2: #cfe3e0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); }
+  a { color: var(--accent); }
+  header { padding: 18px 24px 10px; display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  h1 { margin: 0; color: var(--heading); font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  h1 .tag { font: 600 11px var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 6px; margin-left: 8px; vertical-align: 3px; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 760px; }
+  .theme-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font: 500 13px var(--sans); cursor: pointer; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 0 24px 24px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .map-wrap { position: sticky; top: 12px; overflow: hidden; height: max(520px, calc(100vh - 130px)); }
+  #map { position: absolute; inset: 0; background: var(--surface-2); }
+  .controls { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 500; display: flex; align-items: center; gap: 12px;
+              background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; backdrop-filter: blur(6px); }
+  .play { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 15px; cursor: pointer; flex: none; }
+  .clock { font: 600 15px var(--mono); color: var(--heading); min-width: 64px; }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font: 13px var(--sans); }
+  .legend { position: absolute; top: 12px; left: 56px; z-index: 500; font-size: 12px; padding: 8px 10px; border-radius: 8px;
+            background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--border); }
+  .legend .row { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--warn); display: inline-block; }
+  aside { display: flex; flex-direction: column; gap: 16px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .kpi { background: var(--surface); padding: 12px 14px; }
+  .kpi b { display: block; font: 600 22px var(--mono); color: var(--heading); }
+  .kpi span { font-size: 12px; color: var(--muted); }
+  .panel { padding: 14px 16px; }
+  .panel h2 { margin: 0 0 2px; font-size: 14px; color: var(--heading); font-weight: 600; }
+  .panel p.note { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  svg text { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+  svg .lbl { font-family: var(--sans); font-size: 11px; fill: var(--text); }
+  .feed { max-height: 170px; overflow: auto; font-size: 12px; margin: 0; padding: 0; list-style: none; }
+  .feed li { padding: 5px 0; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+  .feed li:first-child { border-top: 0; }
+  .feed time { font-family: var(--mono); color: var(--warn); flex: none; }
+  .foot { padding: 0 24px 24px; font-size: 12px; color: var(--muted); }
+  .leaflet-container { font-family: var(--sans); background: var(--surface-2); }
+  :root:not([data-theme="light"]) .osm-tiles { filter: invert(1) hue-rotate(195deg) brightness(.82) contrast(.9) saturate(.35); }
+  :root[data-theme="light"] .osm-tiles { filter: saturate(.55) contrast(.95); }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+  .leaflet-control-attribution { font-size: 10px; }
+  @media (max-width: 980px) {
+    main { grid-template-columns: 1fr; padding: 0 16px 16px; }
+    header, .foot { padding-left: 16px; padding-right: 16px; }
+    .map-wrap { position: relative; top: 0; height: 70vh; min-height: 420px; }
+    .controls { flex-wrap: wrap; gap: 8px; }
+    .controls input[type=range] { order: 5; flex-basis: 100%; }
+    .legend { left: 50px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>When TTC buses travel in packs <span class="tag">REPLAY</span></h1>
+    <p class="sub" id="sub">Recorded GPS positions streamed through Kafka, matched to routes, and checked for bunching: a vehicle reaching a stop less than 25% of the usual headway behind the one ahead.</p>
+  </div>
+  <button class="theme-btn" id="themeBtn" type="button">Light theme</button>
+</header>
+<main>
+  <section class="card map-wrap" aria-label="Replay map">
+    <div id="map"></div>
+    <div class="legend">
+      <div class="row"><span class="dot" style="background:#5eead4"></span><span class="dot" style="background:#60a5fa"></span><span class="dot" style="background:#f472b6"></span>&nbsp;vehicle, coloured by route</div>
+      <div class="row"><span class="ring"></span>&nbsp;bunched pair (last 2 min) and the stop</div>
+    </div>
+    <div class="controls">
+      <button class="play" id="play" type="button" aria-label="Play">▶</button>
+      <span class="clock" id="clock">--:--</span>
+      <input type="range" id="slider" min="0" max="0" value="0" step="0.01" aria-label="Replay time">
+      <select id="speed" aria-label="Speed">
+        <option value="30">30×</option><option value="60" selected>60×</option><option value="120">120×</option><option value="240">240×</option>
+      </select>
+      <select id="focus" aria-label="Focus route"><option value="">All routes</option></select>
+    </div>
+  </section>
+  <aside>
+    <div class="kpis" id="kpis"></div>
+    <div class="card panel">
+      <h2>Bunching rate by hour</h2>
+      <p class="note">Share of stop headways under 25% of the reference headway, all routes.</p>
+      <svg id="hourChart" width="100%" height="170" role="img" aria-label="Bunching rate by hour"></svg>
+    </div>
+    <div class="card panel">
+      <h2>Most-bunched routes</h2>
+      <p class="note" id="routesNote">Routes with enough observed headways to rank.</p>
+      <svg id="routeChart" width="100%" height="260" role="img" aria-label="Worst routes"></svg>
+    </div>
+    <div class="card panel">
+      <h2>Bunching events in the replay</h2>
+      <p class="note">As they happen on the clock above.</p>
+      <ul class="feed" id="feed"><li>Press play.</li></ul>
+    </div>
+  </aside>
+</main>
+<p class="foot" id="foot"></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(() => {
+  const qs = new URLSearchParams(location.search);
+  const root = document.documentElement;
+  let theme = qs.get("theme") === "light" ? "light" : "dark";
+  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  const fmtPct = (x, d = 1) => x == null ? "–" : (100 * x).toFixed(d) + "%";
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const map = L.map("map", { preferCanvas: true, zoomControl: true })
+    .setView([+(qs.get("lat") || 43.715), +(qs.get("lon") || -79.39)], +(qs.get("z") || 11));
+  // OpenStreetMap standard tiles; the dark theme darkens them with a CSS filter on the tile pane.
+  // (CARTO's dark basemap now answers keyless requests with an "API key required" tile.)
+  const tileUrl = () => "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const tiles = L.tileLayer(tileUrl(theme), {
+    maxZoom: 19, className: "osm-tiles",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  map.attributionControl.addAttribution('TTC data: <a href="https://open.toronto.ca/open-data-licence/">OGL – Toronto</a>');
+
+  function applyTheme() {
+    root.dataset.theme = theme;
+    document.getElementById("themeBtn").textContent = theme === "dark" ? "Light theme" : "Dark theme";
+    tiles.setUrl(tileUrl(theme));
+    if (window.__summary) drawCharts(window.__summary);
+    if (window.__replay) render(true);
+  }
+  document.getElementById("themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); };
+  root.dataset.theme = theme;
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "Light theme" : "Dark theme";
+
+  // ---------------------------------------------------------------- charts (hand-written SVG)
+  function svgEl(tag, attrs, text) {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function drawCharts(s) {
+    const hc = document.getElementById("hourChart"); hc.innerHTML = "";
+    const W = hc.clientWidth || 340, H = 170, padL = 34, padB = 20, padT = 8;
+    const hours = s.by_hour.filter((h) => h.n >= 50);
+    const maxR = Math.max(0.05, ...hours.map((h) => h.rate || 0));
+    const top = Math.ceil(maxR * 20) / 20;
+    for (let g = 0; g <= 2; g++) {
+      const v = top * g / 2, y = H - padB - (H - padB - padT) * g / 2;
+      hc.append(svgEl("line", { x1: padL, x2: W, y1: y, y2: y, stroke: css("--border") }));
+      hc.append(svgEl("text", { x: padL - 4, y: y + 3, "text-anchor": "end" }, (100 * v).toFixed(0) + "%"));
+    }
+    const slots = Math.max(hours.length, 1), bw = Math.min(36, (W - padL) / slots);
+    hours.forEach((h, i) => {
+      const bh = (H - padB - padT) * (h.rate / top), x = padL + i * bw + 2, y = H - padB - bh;
+      const r = svgEl("rect", { x, y, width: Math.max(2, bw - 4), height: bh, rx: 2, fill: css("--bar") });
+      r.append(svgEl("title", {}, `${String(h.hour).padStart(2, "0")}:00  ${fmtPct(h.rate)} bunched of ${h.n.toLocaleString()} headways, CV ${h.cv?.toFixed(2)}`));
+      hc.append(r);
+      if (slots <= 12 || i % 2 === 0) hc.append(svgEl("text", { x: x + (bw - 4) / 2, y: H - 6, "text-anchor": "middle" }, String(h.hour).padStart(2, "0")));
+    });
+    if (!hours.length) hc.append(svgEl("text", { x: 10, y: 40, class: "lbl" }, "Not enough data yet"));
+
+    const rc = document.getElementById("routeChart"); rc.innerHTML = "";
+    const rows = s.worst_routes.slice(0, 10), RW = rc.clientWidth || 340, rowH = 24, labelW = 150;
+    rc.setAttribute("height", Math.max(40, rows.length * rowH + 10));
+    const maxW = Math.max(0.05, ...rows.map((r) => r.rate));
+    rows.forEach((r, i) => {
+      const y = 4 + i * rowH, w = (RW - labelW - 52) * r.rate / maxW;
+      const name = r.title.length > 22 ? r.title.slice(0, 21) + "…" : r.title;
+      rc.append(svgEl("text", { x: 0, y: y + 14, class: "lbl" }, name));
+      const bar = svgEl("rect", { x: labelW, y: y + 3, width: Math.max(2, w), height: 14, rx: 2, fill: r.color });
+      bar.append(svgEl("title", {}, `${r.title} (${r.mode}): ${fmtPct(r.rate)} of ${r.n.toLocaleString()} headways bunched, CV ${r.cv?.toFixed(2)}, median headway ${r.median_headway_min?.toFixed(1)} min`));
+      rc.append(bar);
+      rc.append(svgEl("text", { x: labelW + w + 6, y: y + 14 }, fmtPct(r.rate)));
+    });
+    if (!rows.length) rc.append(svgEl("text", { x: 10, y: 24, class: "lbl" }, "No route has enough headways to rank yet"));
+    document.getElementById("routesNote").textContent = `Routes with at least ${s.min_route_n} classified headways; hover a bar for detail.`;
+
+    const c = s.coverage;
+    document.getElementById("kpis").innerHTML = [
+      [c.hours.toFixed(1) + " h", `recorded ${c.first} – ${c.last}`],
+      [c.vehicles.toLocaleString(), `vehicles on ${c.routes} routes`],
+      [fmtPct(c.bunching_rate), `of ${c.headways.toLocaleString()} stop headways bunched`],
+      [c.cv == null ? "–" : c.cv.toFixed(2), "headway CV (ratio to reference)"],
+    ].map(([b, t]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+  }
+
+  // ---------------------------------------------------------------- replay
+  let R, frames = [], vehLayer, routeLayer, hiLayer, focus = "", t = 0, playing = false, last = 0;
+  const markers = new Map();
+
+  function decode(r) {
+    frames = r.frames.map((f) => {
+      const m = new Map();
+      for (let i = 0; i < f.v.length; i += 3) m.set(f.v[i], [r.lat0 + f.v[i + 1] / r.scale, r.lon0 + f.v[i + 2] / r.scale]);
+      return { t: f.t, m };
+    });
+  }
+  function posAt(fi) {   // fractional frame index -> Map(vehicle index -> [lat, lon]), interpolated
+    const i = Math.min(Math.floor(fi), frames.length - 1), j = Math.min(i + 1, frames.length - 1), a = fi - i;
+    const A = frames[i].m, B = frames[j].m, out = new Map();
+    for (const [k, p] of A) {
+      const q = B.get(k);
+      out.set(k, q ? [p[0] + (q[0] - p[0]) * a, p[1] + (q[1] - p[1]) * a] : p);
+    }
+    return out;
+  }
+  function timeAt(fi) {
+    const i = Math.min(Math.floor(fi), frames.length - 1), j = Math.min(i + 1, frames.length - 1);
+    return frames[i].t + (frames[j].t - frames[i].t) * (fi - i);
+  }
+  const hhmm = (ms) => new Date(ms).toLocaleTimeString("en-CA", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Toronto" });
+
+  function drawRoutes() {
+    routeLayer.clearLayers();
+    for (const [tag, rt] of Object.entries(R.routes)) {
+      const on = !focus || focus === tag;
+      for (const line of rt.lines) L.polyline(line, { color: rt.color, weight: on && focus ? 4 : 1.5, opacity: on ? (focus ? .9 : .28) : .06, interactive: false }).addTo(routeLayer);
+    }
+  }
+
+  function render(force) {
+    if (!frames.length) return;
+    const pos = posAt(t), now = timeAt(t);
+    document.getElementById("clock").textContent = hhmm(now);
+    document.getElementById("slider").value = t;
+    const vidIdx = window.__vidIdx;
+    for (const [k, p] of pos) {
+      const [vid, route] = R.vehicles[k];
+      const on = !focus || focus === route;
+      let mk = markers.get(k);
+      if (!mk) {
+        mk = L.circleMarker(p, { radius: 3.2, weight: 0, fillOpacity: .95, fillColor: (R.routes[route] || {}).color || "#94a3b8" });
+        mk.bindTooltip(`${esc((R.routes[route] || {}).title || route)} · vehicle ${esc(vid)}`, { direction: "top" });
+        mk.addTo(vehLayer); markers.set(k, mk);
+      }
+      mk.setLatLng(p);
+      mk.setStyle({ fillOpacity: on ? .95 : .12, radius: on && focus ? 4.5 : 3.2 });
+    }
+    for (const [k, mk] of markers) if (!pos.has(k)) { vehLayer.removeLayer(mk); markers.delete(k); }
+
+    hiLayer.clearLayers();
+    const recent = R.bunching.filter((b) => b[0] <= now && b[0] > now - 120000 && (!focus || b[1] === focus));
+    const ring = css("--warn");
+    for (const b of recent) {
+      const a = vidIdx.get(b[2] + "|" + b[1]), f = vidIdx.get(b[3] + "|" + b[1]);
+      const pa = a != null && pos.get(a), pf = f != null && pos.get(f);
+      if (pa && pf) L.polyline([pa, pf], { color: ring, weight: 2.5, opacity: .9, interactive: false }).addTo(hiLayer);
+      for (const p of [pa, pf]) if (p) L.circleMarker(p, { radius: 8, color: ring, weight: 2, fill: false, interactive: false }).addTo(hiLayer);
+      L.circleMarker([b[5], b[6]], { radius: 3, color: ring, weight: 1, fillColor: ring, fillOpacity: .5 })
+        .bindTooltip(`${esc(b[1])} at ${esc(b[4])}: ${Math.round(b[7])} s behind (usual ${Math.round(b[8] / 60)} min)`).addTo(hiLayer);
+    }
+    if (force || Math.floor(now / 20000) !== window.__feedTick) { window.__feedTick = Math.floor(now / 20000); drawFeed(now); }
+  }
+
+  function drawFeed(now) {
+    const items = R.bunching.filter((b) => b[0] <= now && (!focus || b[1] === focus)).slice(-12).reverse();
+    document.getElementById("feed").innerHTML = items.length ? items.map((b) =>
+      `<li><time>${hhmm(b[0])}</time><span><b>${esc((R.routes[b[1]] || {}).title || b[1])}</b> at ${esc(b[4])}: ${Math.round(b[7])} s behind vehicle ${esc(b[2])} (usual gap ${(b[8] / 60).toFixed(1)} min)</span></li>`).join("")
+      : "<li>No bunching yet in this replay.</li>";
+  }
+
+  function tick(ts) {
+    if (playing) {
+      const dt = last ? (ts - last) / 1000 : 0;
+      const speed = +document.getElementById("speed").value;
+      t += dt * speed / R.frame_s;
+      if (t >= frames.length - 1) { t = frames.length - 1; playing = false; setPlay(); }
+      render();
+    }
+    last = ts;
+    requestAnimationFrame(tick);
+  }
+  function setPlay() { const b = document.getElementById("play"); b.textContent = playing ? "❚❚" : "▶"; b.setAttribute("aria-label", playing ? "Pause" : "Play"); }
+
+  Promise.all([fetch("data/summary.json").then((r) => r.json()), fetch("data/replay.json").then((r) => r.json())])
+    .then(([s, r]) => {
+      window.__summary = s; window.__replay = R = r;
+      drawCharts(s);
+      decode(r);
+      window.__vidIdx = new Map(r.vehicles.map((v, i) => [v[0] + "|" + v[1], i]));
+      routeLayer = L.layerGroup().addTo(map); vehLayer = L.layerGroup().addTo(map); hiLayer = L.layerGroup().addTo(map);
+      drawRoutes();
+      const sl = document.getElementById("slider");
+      sl.max = frames.length - 1;
+      sl.oninput = () => { t = +sl.value; render(true); };
+      const fsel = document.getElementById("focus");
+      const counts = {};
+      for (const b of r.bunching) counts[b[1]] = (counts[b[1]] || 0) + 1;
+      Object.keys(r.routes).sort((a, b) => (counts[b] || 0) - (counts[a] || 0)).slice(0, 40)
+        .forEach((tag) => fsel.append(new Option(`${r.routes[tag].title}${counts[tag] ? ` (${counts[tag]})` : ""}`, tag)));
+      fsel.onchange = () => { focus = fsel.value; drawRoutes(); render(true); };
+      document.getElementById("play").onclick = () => { if (t >= frames.length - 1) t = 0; playing = !playing; setPlay(); };
+      document.getElementById("sub").textContent =
+        `Replay of ${r.start_local} (${Math.round((r.end - r.start) / 60000)} min of recorded positions, ${r.vehicles.length.toLocaleString()} vehicles, ${r.bunching.length} bunching events). A vehicle is bunched when it reaches a stop less than 25% of the usual headway behind the one ahead.`;
+      document.getElementById("foot").innerHTML = `${esc(r.attribution)} Statistics cover ${esc(s.coverage.first)} – ${esc(s.coverage.last)} (${s.coverage.hours} h); generated ${esc(s.generated)}. Map data and tiles © OpenStreetMap contributors (ODbL).`;
+      t = Math.min(frames.length - 1, +(qs.get("t") || 0) * (frames.length - 1));
+      if (qs.get("focus")) { focus = qs.get("focus"); fsel.value = focus; drawRoutes(); }
+      render(true);
+      if (qs.get("autoplay") === "1") { playing = true; setPlay(); }
+      requestAnimationFrame(tick);
+    })
+    .catch((e) => {
+      document.getElementById("sub").textContent = "Could not load demo data (run python -m ttcstream.demo_export, and serve this folder over HTTP): " + e;
+    });
+  window.addEventListener("resize", () => window.__summary && drawCharts(window.__summary));
+})();
+</script>
+</body>
+</html>

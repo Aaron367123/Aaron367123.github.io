@@ -1,0 +1,241 @@
+rx_id,patient_id,prescriber_id,drug,days_supply,refills
+9001,1079,5,Hydrocortisone 1% cream,90,3
+9002,1029,5,Omeprazole 20mg,30,2
+9003,1023,1,Amoxicillin 500mg,90,3
+9004,1040,12,Amoxicillin 500mg,30,3
+9005,1044,9,Sertraline 50mg,7,0
+9006,1017,1,Salbutamol inhaler,30,3
+9007,1038,1,Lisinopril 10mg,30,3
+9008,1034,10,Hydrocortisone 1% cream,7,3
+9009,1010,1,Amoxicillin 500mg,90,2
+9010,1092,11,Lisinopril 10mg,7,3
+9011,1039,10,Sertraline 50mg,14,3
+9012,1044,9,Ibuprofen 400mg,30,2
+9013,1128,1,Ibuprofen 400mg,7,3
+9014,1009,5,Lisinopril 10mg,14,0
+9015,1139,1,Ibuprofen 400mg,14,0
+9016,1053,7,Ibuprofen 400mg,90,0
+9017,1107,3,Ibuprofen 400mg,14,2
+9018,1048,9,Salbutamol inhaler,90,3
+9019,1132,12,Salbutamol inhaler,90,2
+9020,1023,4,Amoxicillin 500mg,30,1
+9021,1003,8,Ibuprofen 400mg,14,0
+9022,1002,1,Lisinopril 10mg,14,3
+9023,1044,1,Metformin 500mg,7,1
+9024,1057,10,Metformin 500mg,90,0
+9025,1060,9,Salbutamol inhaler,30,2
+9026,1069,2,Salbutamol inhaler,14,0
+9027,1013,8,Amoxicillin 500mg,7,0
+9028,1126,7,Hydrocortisone 1% cream,7,0
+9029,1082,5,Hydrocortisone 1% cream,14,0
+9030,1043,10,Lisinopril 10mg,7,3
+9031,1157,8,Lisinopril 10mg,7,0
+9032,1063,6,Lisinopril 10mg,90,1
+9033,1003,8,Lisinopril 10mg,14,0
+9034,1067,5,Amoxicillin 500mg,90,2
+9035,1156,4,Ibuprofen 400mg,14,3
+9036,1084,1,Lisinopril 10mg,7,3
+9037,1065,7,Ibuprofen 400mg,90,3
+9038,1035,6,Hydrocortisone 1% cream,14,2
+9039,1059,4,Amoxicillin 500mg,90,0
+9040,1063,10,Omeprazole 20mg,30,0
+9041,1153,5,Hydrocortisone 1% cream,90,3
+9042,1012,5,Salbutamol inhaler,7,0
+9043,1065,3,Hydrocortisone 1% cream,7,1
+9044,1023,2,Lisinopril 10mg,30,3
+9045,1131,10,Salbutamol inhaler,14,3
+9046,1080,12,Lisinopril 10mg,14,0
+9047,1136,11,Ibuprofen 400mg,90,3
+9048,1096,4,Sertraline 50mg,14,0
+9049,1110,1,Lisinopril 10mg,7,2
+9050,1074,11,Sertraline 50mg,30,2
+9051,1020,12,Metformin 500mg,7,0
+9052,1014,3,Lisinopril 10mg,30,3
+9053,1025,6,Omeprazole 20mg,7,3
+9054,1029,10,Hydrocortisone 1% cream,30,1
+9055,1009,5,Lisinopril 10mg,7,0
+9056,1045,4,Salbutamol inhaler,14,1
+9057,1063,1,Salbutamol inhaler,7,3
+9058,1003,8,Amoxicillin 500mg,90,2
+9059,1125,9,Amoxicillin 500mg,7,3
+9060,1054,2,Hydrocortisone 1% cream,90,0
+9061,1102,1,Sertraline 50mg,7,0
+9062,1058,7,Lisinopril 10mg,14,3
+9063,1026,8,Ibuprofen 400mg,90,1
+9064,1132,2,Amoxicillin 500mg,90,0
+9065,1159,2,Omeprazole 20mg,30,3
+9066,1005,8,Ibuprofen 400mg,7,0
+9067,1121,8,Lisinopril 10mg,30,3
+9068,1085,8,Ibuprofen 400mg,7,2
+9069,1077,2,Hydrocortisone 1% cream,30,0
+9070,1031,7,Salbutamol inhaler,90,2
+9071,1066,4,Salbutamol inhaler,90,0
+9072,1057,9,Lisinopril 10mg,14,1
+9073,1039,8,Amoxicillin 500mg,90,0
+9074,1058,5,Omeprazole 20mg,90,2
+9075,1069,3,Ibuprofen 400mg,14,3
+9076,1030,4,Amoxicillin 500mg,14,2
+9077,1068,4,Omeprazole 20mg,7,0
+9078,1146,1,Metformin 500mg,14,1
+9079,1030,4,Lisinopril 10mg,90,2
+9080,1145,4,Metformin 500mg,30,3
+9081,1106,9,Salbutamol inhaler,30,1
+9082,1128,6,Omeprazole 20mg,90,3
+9083,1052,6,Hydrocortisone 1% cream,14,2
+9084,1034,11,Salbutamol inhaler,30,0
+9085,1035,7,Metformin 500mg,7,2
+9086,1003,11,Ibuprofen 400mg,7,0
+9087,1122,2,Hydrocortisone 1% cream,90,0
+9088,1097,5,Lisinopril 10mg,14,2
+9089,1152,2,Ibuprofen 400mg,7,2
+9090,1057,9,Lisinopril 10mg,90,2
+9091,1090,9,Hydrocortisone 1% cream,30,0
+9092,1010,5,Hydrocortisone 1% cream,7,2
+9093,1027,10,Salbutamol inhaler,7,1
+9094,1028,10,Amoxicillin 500mg,14,1
+9095,1109,10,Salbutamol inhaler,14,3
+9096,1034,8,Ibuprofen 400mg,30,3
+9097,1136,8,Salbutamol inhaler,90,0
+9098,1034,10,Lisinopril 10mg,14,2
+9099,1098,2,Metformin 500mg,90,0
+9100,1082,5,Hydrocortisone 1% cream,90,2
+9101,1088,1,Sertraline 50mg,7,2
+9102,1097,3,Omeprazole 20mg,7,2
+9103,1078,3,Salbutamol inhaler,90,2
+9104,1096,12,Ibuprofen 400mg,14,1
+9105,1106,9,Ibuprofen 400mg,30,0
+9106,1020,8,Metformin 500mg,7,0
+9107,1131,6,Lisinopril 10mg,7,1
+9108,1015,1,Metformin 500mg,30,0
+9109,1158,8,Lisinopril 10mg,14,3
+9110,1034,8,Omeprazole 20mg,30,2
+9111,1010,2,Metformin 500mg,30,1
+9112,1014,6,Salbutamol inhaler,14,3
+9113,1099,6,Sertraline 50mg,90,2
+9114,1157,10,Hydrocortisone 1% cream,90,3
+9115,1028,11,Sertraline 50mg,90,1
+9116,1122,6,Lisinopril 10mg,7,2
+9117,1158,8,Omeprazole 20mg,7,2
+9118,1114,9,Omeprazole 20mg,7,3
+9119,1113,12,Metformin 500mg,30,3
+9120,1065,3,Sertraline 50mg,7,3
+9121,1026,3,Lisinopril 10mg,7,0
+9122,1126,8,Hydrocortisone 1% cream,7,1
+9123,1138,11,Amoxicillin 500mg,7,0
+9124,1050,9,Hydrocortisone 1% cream,14,2
+9125,1138,11,Hydrocortisone 1% cream,7,0
+9126,1137,11,Hydrocortisone 1% cream,90,1
+9127,1100,10,Ibuprofen 400mg,7,1
+9128,1034,10,Metformin 500mg,90,2
+9129,1009,2,Salbutamol inhaler,30,2
+9130,1152,3,Omeprazole 20mg,30,2
+9131,1116,9,Sertraline 50mg,7,1
+9132,1131,10,Hydrocortisone 1% cream,30,3
+9133,1069,5,Lisinopril 10mg,30,1
+9134,1021,12,Hydrocortisone 1% cream,90,1
+9135,1067,8,Metformin 500mg,30,3
+9136,1100,5,Hydrocortisone 1% cream,14,0
+9137,1134,5,Amoxicillin 500mg,90,0
+9138,1098,2,Metformin 500mg,7,1
+9139,1075,1,Omeprazole 20mg,7,2
+9140,1151,5,Omeprazole 20mg,7,1
+9141,1141,10,Omeprazole 20mg,30,0
+9142,1066,10,Sertraline 50mg,7,0
+9143,1048,12,Sertraline 50mg,7,2
+9144,1009,5,Metformin 500mg,7,3
+9145,1130,8,Salbutamol inhaler,30,2
+9146,1012,2,Hydrocortisone 1% cream,7,1
+9147,1142,4,Lisinopril 10mg,30,3
+9148,1030,4,Sertraline 50mg,7,2
+9149,1010,1,Sertraline 50mg,90,3
+9150,1145,8,Salbutamol inhaler,30,2
+9151,1094,6,Salbutamol inhaler,30,0
+9152,1158,6,Hydrocortisone 1% cream,30,2
+9153,1160,9,Sertraline 50mg,14,1
+9154,1035,3,Lisinopril 10mg,30,3
+9155,1088,2,Metformin 500mg,7,2
+9156,1039,10,Metformin 500mg,7,2
+9157,1126,8,Ibuprofen 400mg,7,3
+9158,1065,10,Salbutamol inhaler,30,3
+9159,1092,2,Sertraline 50mg,30,3
+9160,1003,8,Omeprazole 20mg,7,3
+9161,1074,7,Amoxicillin 500mg,14,0
+9162,1033,8,Hydrocortisone 1% cream,14,3
+9163,1070,11,Omeprazole 20mg,7,2
+9164,1049,1,Amoxicillin 500mg,7,1
+9165,1021,12,Salbutamol inhaler,90,0
+9166,1024,4,Sertraline 50mg,7,1
+9167,1142,11,Hydrocortisone 1% cream,30,0
+9168,1055,12,Sertraline 50mg,14,1
+9169,1151,5,Salbutamol inhaler,30,1
+9170,1038,1,Hydrocortisone 1% cream,7,1
+9171,1079,4,Lisinopril 10mg,7,0
+9172,1142,11,Ibuprofen 400mg,7,2
+9173,1120,10,Salbutamol inhaler,90,2
+9174,1005,5,Amoxicillin 500mg,7,1
+9175,1096,11,Ibuprofen 400mg,7,0
+9176,1088,2,Lisinopril 10mg,30,0
+9177,1118,12,Metformin 500mg,7,0
+9178,1066,10,Salbutamol inhaler,7,3
+9179,1011,1,Lisinopril 10mg,7,1
+9180,1151,5,Sertraline 50mg,30,1
+9181,1004,2,Ibuprofen 400mg,30,2
+9182,1055,7,Omeprazole 20mg,7,3
+9183,1074,9,Omeprazole 20mg,7,3
+9184,1077,12,Amoxicillin 500mg,30,3
+9185,1121,6,Hydrocortisone 1% cream,30,0
+9186,1116,9,Metformin 500mg,7,0
+9187,1100,12,Metformin 500mg,90,1
+9188,1026,2,Lisinopril 10mg,90,2
+9189,1088,1,Salbutamol inhaler,30,0
+9190,1150,4,Salbutamol inhaler,90,2
+9191,1087,10,Omeprazole 20mg,30,1
+9192,1050,6,Hydrocortisone 1% cream,7,2
+9193,1087,8,Sertraline 50mg,90,0
+9194,1029,10,Amoxicillin 500mg,90,1
+9195,1027,4,Lisinopril 10mg,90,3
+9196,1118,4,Amoxicillin 500mg,7,3
+9197,1126,8,Omeprazole 20mg,7,3
+9198,1078,3,Metformin 500mg,90,2
+9199,1052,2,Omeprazole 20mg,7,3
+9200,1097,10,Sertraline 50mg,30,0
+9201,1068,5,Amoxicillin 500mg,14,2
+9202,1005,4,Lisinopril 10mg,30,1
+9203,1116,9,Hydrocortisone 1% cream,14,3
+9204,1128,7,Sertraline 50mg,7,0
+9205,1005,5,Metformin 500mg,7,2
+9206,1032,4,Hydrocortisone 1% cream,7,2
+9207,1109,6,Hydrocortisone 1% cream,7,0
+9208,1097,5,Ibuprofen 400mg,7,2
+9209,1144,1,Salbutamol inhaler,90,3
+9210,1038,7,Salbutamol inhaler,14,1
+9211,1061,4,Ibuprofen 400mg,14,1
+9212,1143,11,Salbutamol inhaler,90,1
+9213,1136,8,Sertraline 50mg,7,3
+9214,1025,7,Omeprazole 20mg,90,1
+9215,1052,2,Omeprazole 20mg,14,2
+9216,1068,4,Metformin 500mg,90,3
+9217,1009,5,Amoxicillin 500mg,7,0
+9218,1084,10,Ibuprofen 400mg,14,0
+9219,1068,2,Hydrocortisone 1% cream,14,1
+9220,1068,5,Salbutamol inhaler,90,3
+9221,1141,6,Hydrocortisone 1% cream,7,0
+9222,1137,12,Hydrocortisone 1% cream,7,2
+9223,1044,1,Amoxicillin 500mg,30,2
+9224,1041,11,Metformin 500mg,30,2
+9225,1134,4,Sertraline 50mg,7,1
+9226,1018,10,Amoxicillin 500mg,90,1
+9227,1017,1,Lisinopril 10mg,14,2
+9228,1098,2,Sertraline 50mg,14,3
+9229,1080,12,Salbutamol inhaler,7,0
+9230,1098,1,Lisinopril 10mg,30,3
+9231,1100,5,Hydrocortisone 1% cream,14,3
+9232,1009,5,Metformin 500mg,90,3
+9233,1005,8,Metformin 500mg,7,0
+9234,1130,8,Salbutamol inhaler,7,1
+9235,1076,2,Metformin 500mg,14,0
+9236,1088,1,Amoxicillin 500mg,90,1
+9237,1008,11,Omeprazole 20mg,7,0
+9238,1023,4,Lisinopril 10mg,30,1
+9239,1047,3,Ibuprofen 400mg,90,1
+9240,1008,7,Omeprazole 20mg,90,0

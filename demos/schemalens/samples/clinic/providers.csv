@@ -1,0 +1,13 @@
+provider_id,full_name,specialty,license_no,home_location_id
+1,Dr. Maya Silva,Family Medicine,CPSO-70137,2
+2,Dr. Diego Moreau,Pediatrics,CPSO-70274,3
+3,Dr. Maya Singh,Cardiology,CPSO-70411,4
+4,Dr. Leila Fraser,Dermatology,CPSO-70548,1
+5,Dr. Mei Tremblay,Psychiatry,CPSO-70685,2
+6,Dr. Isaac Lopez,Family Medicine,CPSO-70822,3
+7,Dr. Zara Wong,Family Medicine,CPSO-70959,4
+8,Dr. Ethan Singh,Pediatrics,CPSO-71096,1
+9,Dr. Ava Fraser,Cardiology,CPSO-71233,2
+10,Dr. Noah Garcia,Dermatology,CPSO-71370,3
+11,Dr. Priya Garcia,Psychiatry,CPSO-71507,4
+12,Dr. Ethan Nguyen,Family Medicine,CPSO-71644,1

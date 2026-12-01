@@ -1,0 +1,24 @@
+{
+  "chinook": [
+    "Album.csv",
+    "Artist.csv",
+    "Customer.csv",
+    "Employee.csv",
+    "Genre.csv",
+    "Invoice.csv",
+    "InvoiceLine.csv",
+    "MediaType.csv",
+    "Playlist.csv",
+    "PlaylistTrack.csv",
+    "Track.csv"
+  ],
+  "clinic": [
+    "appointments.csv",
+    "diagnoses.csv",
+    "icd10_codes.csv",
+    "locations.csv",
+    "patients.csv",
+    "prescriptions.csv",
+    "providers.csv"
+  ]
+}

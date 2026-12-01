@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>TTC Bus Bunching: A Streaming Pipeline — Aaron Morris Jara</title>
+	<meta name="description" content="Case study: an event-time streaming pipeline on Toronto's live transit feed that detects bus bunching, with a Kafka-style processor and a batch backfill that produce identical output." />
+	<!-- social -->
+	<link rel="canonical" href="https://aaron367123.github.io/projects/ttc-stream.html" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Aaron Morris Jara" />
+	<meta property="og:title" content="TTC Bus Bunching: A Streaming Pipeline — Aaron Morris Jara" />
+	<meta property="og:description" content="Case study: an event-time streaming pipeline on Toronto's live transit feed that detects bus bunching, with a Kafka-style processor and a batch backfill that produce identical output." />
+	<meta property="og:url" content="https://aaron367123.github.io/projects/ttc-stream.html" />
+	<meta property="og:image" content="https://aaron367123.github.io/assets/img/og-card.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<!-- /social -->
+	<meta name="theme-color" content="#0b1322" />
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1322'/><text x='32' y='42' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%235eead4'>AJ</text></svg>" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="../assets/css/fontawesome-all.min.css" />
+	<link rel="stylesheet" href="../assets/css/style.css" />
+	<link rel="stylesheet" href="../assets/css/case-study.css" />
+	<link rel="stylesheet" href="../assets/css/board.css" />
+	<link rel="stylesheet" href="../assets/css/split.css" />
+	<script>
+		document.documentElement.classList.add('js');
+		try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+	</script>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<header class="nav" id="nav">
+		<div class="container nav__inner">
+			<a href="../index.html" class="nav__logo" aria-label="Home">
+				<span class="nav__logo-mark">AJ</span>
+				<span class="nav__logo-text">Aaron Jara</span>
+			</a>
+			<nav class="nav__links" id="nav-links" aria-label="Primary">
+				<a href="../index.html#about">About</a>
+				<a href="../index.html#skills">Skills</a>
+				<a href="../index.html#projects" class="is-active">Projects</a>
+				<a href="../index.html#contact">Contact</a>
+				<a href="../resume.html" class="nav__resume">Resume</a>
+			</nav>
+			<div class="nav__actions">
+				<button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light/dark theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+				<button class="icon-btn nav__burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i class="fas fa-bars" aria-hidden="true"></i></button>
+			</div>
+		</div>
+	</header>
+
+	<main id="main">
+		<section class="cs-hero">
+			<div class="hero__bg" aria-hidden="true">
+				<span class="blob blob--1"></span>
+				<span class="blob blob--2"></span>
+			</div>
+			<div class="container">
+				<a class="back-link" href="../index.html#projects"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</a>
+				<p class="section__kicker reveal"><span class="kicker-ref">U14</span> Data engineering / Streaming</p>
+				<h1 class="cs-hero__title reveal">TTC Bus Bunching: A Streaming Pipeline</h1>
+				<p class="cs-hero__summary reveal">An event-time streaming pipeline built on Toronto's live transit feed. It records every bus and streetcar position, matches each one to its route, works out when each vehicle passed each stop, and flags <strong>bunching</strong>: two vehicles on the same route arriving almost together, followed by a long gap. A Kafka-style stream processor and a batch backfill share the same logic, and a test checks that they produce identical output.</p>
+				<div class="cs-hero__actions reveal">
+					<a class="btn btn--primary" href="#demo"><i class="fas fa-play" aria-hidden="true"></i> Watch the replay</a>
+					<span class="btn btn--ghost" aria-disabled="true" style="opacity:.65;cursor:default"><i class="fab fa-github" aria-hidden="true"></i> Source code: coming Dec 2026</span>
+				</div>
+				<dl class="cs-meta reveal">
+					<div><dt>Role</dt><dd>Solo project</dd></div>
+					<div><dt>Stack</dt><dd>Python, Kafka API (Redpanda), Parquet, DuckDB, Docker Compose, Leaflet</dd></div>
+					<div><dt>Data</dt><dd>~1,750 vehicles on 188 routes, polled every 20 s</dd></div>
+					<div><dt>Quality</dt><dd>41 tests; batch and stream output identical</dd></div>
+				</dl>
+				<dl class="glance reveal" aria-label="At a glance">
+					<div class="glance__cell"><dt><i class="fas fa-crosshairs" aria-hidden="true"></i> Problem</dt><dd>Toronto riders wait, then three buses arrive at once. I wanted to measure that bunching from the live feed, the way a data team would.</dd></div>
+					<div class="glance__cell"><dt><i class="fas fa-user" aria-hidden="true"></i> My role</dt><dd>Solo.</dd></div>
+					<div class="glance__cell"><dt><i class="fas fa-tools" aria-hidden="true"></i> What I built</dt><dd>A recorder and Kafka producer for the TTC's live vehicle feed, map matching to stop passages, an event-time stream processor with watermarks, a batch backfill sharing the same logic, Parquet/DuckDB layers and a map replay.</dd></div>
+					<div class="glance__cell"><dt><i class="fas fa-chart-line" aria-hidden="true"></i> Result</dt><dd>Batch and stream output identical on real data. Over 12 hours, 6.5% of 529,820 stop headways were bunched, peaking at 9.7% at 6 pm. 41 tests.</dd></div>
+				</dl>
+			</div>
+		</section>
+
+		<section class="container demo" id="demo">
+			<div class="demo__head reveal">
+				<div>
+					<span class="badge-live">Live demo</span>
+					<h2>Replay an hour of Toronto transit</h2>
+					<p>One real recorded hour of the evening peak (Wednesday, 5:45 to 6:45 pm): about 1,700 vehicles coloured by route. Yellow rings mark bunched pairs at the stop where it happened. Press play, change the speed, or pick a route such as 504-King to follow just that line.</p>
+				</div>
+				<a class="btn btn--ghost" href="../demos/ttc-stream/index.html" target="_blank" rel="noopener"><i class="fas fa-expand" aria-hidden="true"></i> Open full screen</a>
+			</div>
+			<iframe class="demo__frame" data-demo="../demos/ttc-stream/index.html" title="TTC bus bunching replay" loading="lazy"></iframe>
+		</section>
+
+		<div class="container cs-layout">
+			<aside class="cs-toc" aria-label="On this page">
+				<p>On this page</p>
+				<ol>
+					<li><a href="#overview">Overview</a></li>
+					<li><a href="#pipeline">The pipeline</a></li>
+					<li><a href="#matching">From GPS to stop passages</a></li>
+					<li><a href="#time">Event time and watermarks</a></li>
+					<li><a href="#bunching">Defining bunching</a></li>
+					<li><a href="#findings">First findings</a></li>
+					<li><a href="#learned">What I learned</a></li>
+				</ol>
+			</aside>
+
+			<article class="cs-article">
+				<section id="overview" class="reveal">
+					<h2><span class="num">01</span> Overview</h2>
+					<p>Toronto's transit agency publishes the position of every bus and streetcar in a public feed. Riders feel bunching directly: you wait twenty minutes, then three buses arrive together. I wanted to measure it, and to build the measurement the way a production data team would: as a stream with proper event-time handling, plus a batch path for history, with the two kept consistent.</p>
+					<div class="feature-grid">
+						<div class="feature-tile"><i class="fas fa-satellite-dish"></i><h4>Ingest</h4><p>A recorder polls the feed every 20 seconds. A producer publishes each new report to a Kafka topic, keyed by vehicle so each vehicle's reports stay in order.</p></div>
+						<div class="feature-tile"><i class="fas fa-route"></i><h4>Match</h4><p>Each GPS point is projected onto its route's street path to get metres along the route, then stop passage times are interpolated.</p></div>
+						<div class="feature-tile"><i class="fas fa-stopwatch"></i><h4>Measure</h4><p>Headways at every stop, in 5-minute event-time windows with watermarks, classified as bunched or gapped against a trailing-hour reference.</p></div>
+						<div class="feature-tile"><i class="fas fa-layer-group"></i><h4>Store</h4><p>Bronze, silver and gold layers as partitioned Parquet, queried with DuckDB, feeding a findings report and the replay demo.</p></div>
+					</div>
+					<div class="gallery">
+						<figure class="gallery--wide">
+							<button type="button" class="contain"><img src="../images/projects/ttc-stream/ttc-stream-downtown-bunching.jpg" alt="Map of downtown Toronto with vehicles coloured by route and yellow rings on bunched pairs, beside charts of bunching by hour and by route" loading="lazy" /></button>
+							<figcaption>The replay over downtown Toronto at 6:14 pm. Yellow rings are bunched pairs, joined by a line; the side panels come from the gold tables.</figcaption>
+						</figure>
+					</div>
+				</section>
+
+				<section id="pipeline" class="reveal">
+					<h2><span class="num">02</span> The pipeline</h2>
+					<p>Raw snapshots land on disk exactly as received. The producer drops stale repeats (the feed returns each vehicle's <em>last</em> report on every poll, and about a third of reports are repeats) and publishes the rest. The stream processor consumes them and writes four output topics:</p>
+					<div class="table-wrap">
+						<table>
+							<thead><tr><th>Topic</th><th>Key</th><th>One message per</th></tr></thead>
+							<tbody>
+								<tr><td><code>ttc.vehicle_positions.raw</code></td><td>vehicle id</td><td>new GPS report</td></tr>
+								<tr><td><code>ttc.route_headways</code></td><td>route | direction</td><td>headway observed at a stop</td></tr>
+								<tr><td><code>ttc.bunching_events</code></td><td>route | direction</td><td>bunched arrival, with stop name and location</td></tr>
+								<tr><td><code>ttc.route_window_stats</code></td><td>route | direction</td><td>5-minute aggregate per route and direction</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>A sink writes the output topics to the silver layer, and gold tables (bunching by hour, by route, worst corridors, hot-spot stops) are built with DuckDB SQL. Messages are validated against JSON schemas on publish. Docker Compose runs Redpanda, a Kafka-compatible broker, together with the producer, processor and sink. That setup and its integration test are written but not yet run. So far I've exercised the streaming path through an in-memory broker, which has keyed partitions, offsets and consumer groups and reads partitions unevenly on purpose.</p>
+					<p>The core <code>Pipeline</code> class does no I/O. The stream processor feeds it messages from Kafka partitions, and the batch backfill feeds it recorded files in order. Because both paths run the same code, history can be rebuilt at any time, and a test asserts that batch and stream produce exactly the same headways and window rows, with 1, 3 and 4 partitions. On a closed two-hour window of real data, both produced 78,245 headways and 8,009 window rows with no differences.</p>
+				</section>
+
+				<section id="matching" class="reveal">
+					<h2><span class="num">03</span> From GPS to stop passages</h2>
+					<p>The feed gives positions, not arrivals. Each route direction is a pattern: an ordered list of stops with a street path. I project each GPS point onto the path to get its distance along the route, using the vehicle's heading and its previous position to handle streets a route runs along in both directions, and loops. Between two consecutive reports, every stop whose distance lies between the two positions was passed, and its passage time is interpolated:</p>
+					<div class="code">
+						<div class="code__bar"><span class="code__file"><span class="code__dots"><i></i><i></i><i></i></span>ttcstream/pipeline.py · _advance</span><button class="code__copy" type="button">Copy</button></div>
+<pre><code>ds = s - tr.s
+if ds &lt; 0:
+    if ds &lt; -200:                       # turned back / new trip on the same dirTag
+        self.tracks[vid] = Track(p, t, s)
+    else:                               # GPS jitter: treat as standing still
+        tr.t = t
+    return [], None
+if ds / dt * 3.6 &gt; cfg.max_speed_kmh:   # teleport = GPS jump
+    self.tracks[vid] = Track(p, t, s)
+    return [], None
+lo, hi = bisect_right(stop_s, tr.s), bisect_right(stop_s, s)   # stops passed since last report
+for k in range(max(lo, skip), min(hi, n - skip)):
+    tp = tr.t + (float(stop_s[k]) - tr.s) / ds * (t - tr.t)
+    out.append(Passage(p.route, p.direction, p.stop_keys[k], k, p.tag, vid, int(round(tp))))</code></pre>
+					</div>
+					<p class="code__note">Trimmed. Trajectories also reset after a reporting gap of more than 180 s. 95.3% of new reports matched a route within 120 m; the rest are detours, garage moves, or route paths that no longer match current service.</p>
+					<div class="gallery">
+						<figure class="gallery--wide">
+							<button type="button" class="contain"><img src="../images/projects/ttc-stream/ttc-stream-route-focus.jpg" alt="The replay filtered to the 504-King streetcar, showing its route line and several bunched pairs along King Street" loading="lazy" /></button>
+							<figcaption>Filtered to the 504-King streetcar: several bunched pairs at once along King Street.</figcaption>
+						</figure>
+					</div>
+				</section>
+
+				<section id="time" class="reveal">
+					<h2><span class="num">04</span> Event time and watermarks</h2>
+					<p>Every report is timestamped with when the GPS fix happened, not when it was fetched (<code>event_time = fetched_at − secsSinceReport</code>). Windows are 5-minute tumbling windows in event time. The watermark is the minimum, over partitions, of the latest event time seen on each, minus 180 seconds of allowed lateness:</p>
+					<div class="code">
+						<div class="code__bar"><span class="code__file"><span class="code__dots"><i></i><i></i><i></i></span>ttcstream/pipeline.py · watermark</span><button class="code__copy" type="button">Copy</button></div>
+<pre><code>def watermark(self) -&gt; int | None:
+    """min over partitions of the max event time seen there, minus the allowed lateness.
+
+    Per-partition (Flink-style) so a consumer that happens to read partition 0 far ahead
+    of partition 1 does not make partition 1's on-time events look late.
+    """
+    if self.expected_partitions:
+        if not self.expected_partitions.issubset(self.partition_max):
+            return None
+        low = min(self.partition_max[p] for p in self.expected_partitions)
+    elif self.partition_max:
+        low = min(self.partition_max.values())
+    else:
+        return None
+    return low - self.cfg.allowed_lateness_s * 1000</code></pre>
+					</div>
+					<p>A window stays open an extra 180 seconds past the watermark, because a stop passage is only discovered when the vehicle's <em>next</em> report arrives. Reports behind the watermark are counted and dropped, and tests check that a late event does not change any result.</p>
+				</section>
+
+				<section id="bunching" class="reveal">
+					<h2><span class="num">05</span> Defining bunching</h2>
+					<p>A <strong>headway</strong> is the time between two consecutive vehicles of the same route and direction passing the same stop. Branches that share a street count together, as riders experience them. The feed has no timetable, so each headway is compared with a <strong>reference</strong>: the median headway at that stop over the trailing hour.</p>
+					<ul class="cs-list">
+						<li><strong>Bunched:</strong> under 25% of the reference. <strong>Gapped:</strong> over 175%. These thresholds follow a published transit-agency headway analysis.</li>
+						<li>Headways in the first hour are recorded but not classified, because the reference is biased low until a full hour has been seen.</li>
+						<li>Regularity is measured as the coefficient of variation of headway ÷ reference, compared with the bands in the Transit Capacity and Quality of Service Manual.</li>
+					</ul>
+				</section>
+
+				<section id="findings" class="reveal">
+					<h2><span class="num">06</span> Findings</h2>
+					<p>These numbers come from <strong>12.3 hours</strong> of recording on one weekday (Wednesday, 10:39 am to 10:56 pm): 2.76 million vehicle reports from about 1,750 vehicles. After the one-hour warm-up, 529,820 stop headways were classified across 181 routes. There is no weekend or morning-peak data yet.</p>
+					<ul class="cs-list">
+						<li><strong>6.5%</strong> of headways were bunched and <strong>11.7%</strong> were gapped.</li>
+						<li>Bunching follows the day: about 4–5% around midday, rising through the afternoon to a peak of <strong>9.7% at 6 pm</strong>, then falling back to about 4% by 10 pm.</li>
+						<li>Streetcars bunched more than buses: 9.3% against 6.1%.</li>
+					</ul>
+					<div class="table-wrap">
+						<table>
+							<thead><tr><th>Hour</th><th>Headways</th><th>Bunched</th><th>Gapped</th></tr></thead>
+							<tbody>
+								<tr><td>12:00</td><td>44,066</td><td>4.8%</td><td>8.6%</td></tr>
+								<tr><td>15:00</td><td>50,558</td><td>7.5%</td><td>11.8%</td></tr>
+								<tr><td>17:00</td><td>49,993</td><td>8.4%</td><td>14.3%</td></tr>
+								<tr><td><strong>18:00</strong></td><td>53,430</td><td><strong>9.7%</strong></td><td>14.5%</td></tr>
+								<tr><td>20:00</td><td>42,810</td><td>5.6%</td><td>12.2%</td></tr>
+								<tr><td>22:00</td><td>35,691</td><td>4.1%</td><td>10.2%</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>The most-bunched routes, among those with at least 300 classified headways:</p>
+					<div class="table-wrap">
+						<table>
+							<thead><tr><th>Route</th><th>Mode</th><th>Headways</th><th>Bunched</th><th>Gapped</th></tr></thead>
+							<tbody>
+								<tr><td>984-Sheppard West Express</td><td>express bus</td><td>575</td><td>15.8%</td><td>13.4%</td></tr>
+								<tr><td>503-Kingston Rd</td><td>streetcar</td><td>9,038</td><td>15.6%</td><td>23.1%</td></tr>
+								<tr><td>100-Flemingdon Park</td><td>bus</td><td>5,025</td><td>13.6%</td><td>22.5%</td></tr>
+								<tr><td>52-Lawrence West</td><td>bus</td><td>15,109</td><td>13.1%</td><td>27.3%</td></tr>
+								<tr><td>504-King</td><td>streetcar</td><td>10,788</td><td>12.9%</td><td>23.8%</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>I checked the headline figures against the silver rows directly, recomputing each ratio from the raw headway and reference rather than trusting the stored flag. Two caveats are documented with the findings. A few vehicle pairs ran within about 50 m of each other for 20 minutes or more, which pulls the stop median down and makes the coefficient of variation unreliable for those routes, so I report bunching shares rather than CVs here. And about 4.6% of reports matched no route pattern.</p>
+				</section>
+
+				<section id="learned" class="reveal">
+					<h2><span class="num">07</span> What I learned</h2>
+					<ul class="cs-list">
+						<li>Keep the logic free of I/O. Sharing one <code>Pipeline</code> between stream and batch made "the two paths agree" something a test can check, not a hope.</li>
+						<li>Watermarks need to be per partition. A consumer reading one partition ahead of another would otherwise drop on-time events as late.</li>
+						<li>Compare outputs only on closed input. My first batch-versus-stream check "failed" because the recorder was still writing the current hour between the two runs.</li>
+						<li>Long-running jobs need supervision. My recorder was meant to run for 48 hours but stopped silently after 12, most likely when the PC went to sleep. It now needs to restart itself and log a heartbeat.</li>
+						<li>Real feeds drift. The feed I use is marked for retirement in favour of a GTFS-Realtime feed, and some live route codes don't appear in the route configuration. Next steps: switch to GTFS-Realtime, run the Redpanda integration test in CI, and record several days including a weekend.</li>
+					</ul>
+					<p class="code__note">Data: contains information licensed under the Open Government Licence – Toronto. Vehicle data © Toronto Transit Commission. This project is not affiliated with or endorsed by the TTC or the City of Toronto.</p>
+				</section>
+			</article>
+		</div>
+
+		<nav class="container cs-next" aria-label="More projects">
+			<a href="schemalens.html"><small>← Previous</small><strong>schemalens: Schema Reverse-Engineering</strong></a>
+			<a href="tabletop-workspace.html"><small>Next →</small><strong>Tabletop Campaign Workspace</strong></a>
+		</nav>
+	</main>
+
+	<footer class="footer">
+		<div class="container footer__inner">
+			<p class="footer__silk"><span class="led" aria-hidden="true"></span> AJ-PORTFOLIO · REV 3.0 · DESIGNED &amp; ASSEMBLED BY AARON M. JARA</p>
+			<p>&copy; <span id="year">2026</span> Aaron Morris Jara</p>
+			<a href="#main" class="footer__top">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+		</div>
+	</footer>
+
+	<script src="../assets/js/site.js"></script>
+</body>
+</html>

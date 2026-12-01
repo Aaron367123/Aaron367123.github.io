@@ -1,0 +1,18 @@
+{
+  "package": "schemalens",
+  "files": [
+    "__init__.py",
+    "analyze.py",
+    "cli.py",
+    "evaluation.py",
+    "keys.py",
+    "names.py",
+    "profile.py",
+    "quality.py",
+    "relationships.py",
+    "render.py",
+    "report.py",
+    "sources.py",
+    "values.py"
+  ]
+}

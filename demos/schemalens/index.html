@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>schemalens demo</title>
+  <meta name="description" content="Reverse-engineer the schema of a folder of CSVs or a SQLite file, in your browser. Keys, relationships, data-quality findings and an ER diagram.">
+  <script>
+    (function () {
+      var t = new URLSearchParams(location.search).get("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <div class="eyebrow">schemalens &middot; live demo</div>
+        <h1>What is actually in this data?</h1>
+        <p class="lede">Point it at a folder of CSVs or a SQLite file with no documentation. It infers column types,
+          primary keys and foreign-key relationships from the values alone, scores each guess and shows its evidence,
+          flags data-quality problems, and draws the ER diagram.</p>
+      </div>
+      <button id="theme-toggle" class="ghost" type="button" aria-label="Toggle light and dark theme">Theme</button>
+    </header>
+
+    <section class="panel" id="inputs" aria-label="Choose data">
+      <div class="samples">
+        <span class="label">Try a sample</span>
+        <button class="primary" data-sample="clinic" type="button">Messy clinic export <small>synthetic, 7 CSVs</small></button>
+        <button class="primary" data-sample="chinook" type="button">Chinook music store <small>11 CSVs, types stripped</small></button>
+      </div>
+      <label id="drop" class="drop" for="file-input">
+        <input id="file-input" type="file" multiple accept=".csv,.tsv,.sqlite,.sqlite3,.db">
+        <strong>Drop your own CSV files here</strong> (one table per file) or a SQLite database, or click to choose.
+        <span class="privacy">Your files never leave this tab: they are read by Python running in your browser (Pyodide). Nothing is uploaded.</span>
+      </label>
+      <label class="opt"><input id="ignore-declared" type="checkbox" checked> Ignore declared PK/FK constraints in SQLite files (infer everything from the data)</label>
+    </section>
+
+    <section id="status" class="status" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span id="status-text">Starting Python in your browser&hellip;</span>
+    </section>
+
+    <section id="results" hidden>
+      <div class="result-head">
+        <h2 id="result-title">Results</h2>
+        <span id="result-meta" class="muted"></span>
+      </div>
+      <div id="tiles" class="tiles"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Entity-relationship diagram</h3>
+          <div class="seg" role="group" aria-label="Diagram columns">
+            <button type="button" data-er="keys" class="on">Keys only</button>
+            <button type="button" data-er="all">All columns</button>
+          </div>
+        </div>
+        <div id="er" class="er"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Relationships <span class="muted" id="rel-count"></span></h3>
+          <p class="hint">Inferred from value containment, type agreement and naming, minus penalties for known traps. Open a row for the evidence.</p>
+          <div id="rels"></div>
+          <div id="suggestions"></div>
+        </div>
+        <div class="card">
+          <h3>Data-quality findings <span class="muted" id="finding-count"></span></h3>
+          <div id="findings"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Primary keys</h3>
+        <div class="scroll"><table id="keys"></table></div>
+      </div>
+
+      <div class="card">
+        <h3>Column profiles</h3>
+        <div id="profiles"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>schemalens is a Python command-line tool (standard library only) by Aaron Morris Jara; this page runs the same
+        package in WebAssembly. Confidence scores are evidence-weighted guesses, not proof.</p>
+      <p class="muted">Chinook sample &copy; Luis Rocha, used under its MIT-style licence (see samples/chinook/LICENSE.txt). The clinic sample is entirely fabricated.</p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

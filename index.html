@@ -4,13 +4,13 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Aaron Morris Jara — Software Developer</title>
-	<meta name="description" content="Aaron Morris Jara: Toronto-area software developer (systems/backend, full-stack, ML/data). 14 projects with case studies and 7 live demos: an HTTP server in C, a compiler and CPU emulator, a neural network from scratch, and more." />
+	<meta name="description" content="Aaron Morris Jara: Toronto-area software developer (systems/backend, full-stack, ML/data). 16 projects with case studies and 9 live demos: a schema-inference CLI, a streaming pipeline on Toronto transit data, an HTTP server in C, a compiler and CPU emulator, a neural network from scratch, and more." />
 	<!-- social -->
 	<link rel="canonical" href="https://aaron367123.github.io/" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Aaron Morris Jara" />
 	<meta property="og:title" content="Aaron Morris Jara — Software Developer" />
-	<meta property="og:description" content="Toronto-area software developer (systems/backend, full-stack, ML/data). 14 projects, 7 live demos, 5,328 automated checks." />
+	<meta property="og:description" content="Toronto-area software developer (systems/backend, full-stack, ML/data). 16 projects, 9 live demos, 5,470 automated checks." />
 	<meta property="og:url" content="https://aaron367123.github.io/" />
 	<meta property="og:image" content="https://aaron367123.github.io/assets/img/og-card.png" />
 	<meta property="og:image:width" content="1200" />
@@ -612,7 +612,7 @@
 			<div>
 				<h1 class="side__name"><a href="#top">Aaron Morris Jara</a></h1>
 				<p class="side__role">Data Migration Specialist · Software Developer</p>
-				<p class="side__pitch">I move client data into new systems accurately at Boomerangfx, and build tested software, from an HTTP server in C to a neural network from scratch.</p>
+				<p class="side__pitch">I move client data into new systems accurately at Boomerangfx, and build tested software, from data pipelines and an HTTP server in C to a neural network from scratch.</p>
 				<p class="status"><span class="status__dot" aria-hidden="true"></span><span>Open to work · Toronto area · <span style="white-space:nowrap">remote / on-site / hybrid</span></span></p>
 
 				<nav class="toc" aria-label="Sections">
@@ -647,14 +647,14 @@
 				<p>I'm a Data Migration Specialist at <strong>Boomerangfx</strong>. I map client and legacy data to the platform's data model, write <strong>SQL and Python</strong> to extract, clean, transform and load it, and validate every migration (reconciling record counts, spot-checking records, fixing mismatches) before handing it over.</p>
 				<p>I'm a Computer Engineering Technology graduate, and I'm happiest when a project crosses the line between hardware and software. Outside work I build projects in C, JavaScript and Python, each with tests. I'm looking for <strong>systems/backend</strong>, <strong>full-stack</strong> and <strong>ML/data</strong> roles.</p>
 				<dl class="stats">
-					<div class="stat"><dt class="stat__label">Projects with case studies</dt><dd class="stat__num">14</dd></div>
-					<div class="stat"><dt class="stat__label">Live demos you can run</dt><dd class="stat__num">7</dd></div>
+					<div class="stat"><dt class="stat__label">Projects with case studies</dt><dd class="stat__num">16</dd></div>
+					<div class="stat"><dt class="stat__label">Live demos you can run</dt><dd class="stat__num">9</dd></div>
 					<div class="stat"><dt class="stat__label">Languages</dt><dd class="stat__num">6</dd></div>
-					<div class="stat"><dt class="stat__label">Automated tests &amp; checks</dt><dd class="stat__num">5,328</dd></div>
+					<div class="stat"><dt class="stat__label">Automated tests &amp; checks</dt><dd class="stat__num">5,470</dd></div>
 				</dl>
 
 				<div class="toolkit" id="skills" aria-label="Toolkit">
-					<div><h3>Data</h3><ul class="tags"><li>Data migration &amp; mapping</li><li>ETL</li><li>SQL</li><li>Validation &amp; reconciliation</li><li>Python scripting</li><li>Excel / CSV</li></ul></div>
+					<div><h3>Data</h3><ul class="tags"><li>Data migration &amp; mapping</li><li>ETL</li><li>SQL</li><li>Validation &amp; reconciliation</li><li>Data profiling</li><li>Streaming (Kafka)</li><li>Parquet / DuckDB</li><li>Python scripting</li><li>Excel / CSV</li></ul></div>
 					<div><h3>Languages</h3><ul class="tags"><li>SQL</li><li>Python</li><li>C</li><li>Java</li><li>JavaScript</li><li>HTML / CSS</li></ul></div>
 					<div><h3>Systems &amp; web</h3><ul class="tags"><li>Node.js &amp; Express</li><li>REST APIs</li><li>SQLite</li><li>WebSockets</li><li>Firebase</li><li>Sockets &amp; HTTP</li><li>pthreads</li><li>Linux</li><li>Docker</li><li>Git</li></ul></div>
 					<div><h3>Hardware &amp; ML</h3><ul class="tags"><li>Raspberry Pi</li><li>I²C / GPIO sensors</li><li>KiCad PCB design</li><li>Digital logic</li><li>PID control</li><li>YOLOv8 / PyTorch</li><li>Neural nets from scratch</li><li>Metabase</li></ul></div>
@@ -723,6 +723,22 @@
 
 				<ul class="projects">
 					<li class="proj">
+						<div class="proj__thumb"><img src="images/projects/schemalens/thumb.jpg" alt="schemalens demo: inferred ER diagram of a messy clinic export" width="680" height="425" loading="lazy" /></div>
+						<div class="proj__body">
+							<h3 class="proj__title"><a class="proj__link" href="projects/schemalens.html">schemalens: Schema Reverse-Engineering<i class="fas fa-arrow-right proj__arrow" aria-hidden="true"></i><span class="badge">Live demo</span></a></h3>
+							<p class="proj__desc">Every migration starts with undocumented client data <span class="to" aria-hidden="true">→</span><span class="sr-only">Result:</span> a Python CLI that infers primary and foreign keys from the values alone, explains each guess, and flags orphans and other data problems. On a held-out database: every primary key and 7 of 10 foreign keys, with no false ones. 101 tests.</p>
+							<ul class="tags" aria-label="Technologies"><li>Python</li><li>SQL</li><li>Data quality</li><li>Pyodide</li></ul>
+						</div>
+					</li>
+					<li class="proj">
+						<div class="proj__thumb"><img src="images/projects/ttc-stream/thumb.jpg" alt="TTC replay: downtown Toronto vehicles coloured by route, with bunched pairs ringed" width="680" height="425" loading="lazy" /></div>
+						<div class="proj__body">
+							<h3 class="proj__title"><a class="proj__link" href="projects/ttc-stream.html">TTC Bus Bunching: A Streaming Pipeline<i class="fas fa-arrow-right proj__arrow" aria-hidden="true"></i><span class="badge">Live demo</span></a></h3>
+							<p class="proj__desc">You wait twenty minutes, then three buses come at once <span class="to" aria-hidden="true">→</span><span class="sr-only">Result:</span> an event-time pipeline on Toronto's live transit feed that matches GPS to stops and flags bunching, with a Kafka-style stream processor and a batch backfill that produce identical output. 41 tests.</p>
+							<ul class="tags" aria-label="Technologies"><li>Python</li><li>Kafka / Redpanda</li><li>Parquet + DuckDB</li><li>Streaming</li></ul>
+						</div>
+					</li>
+					<li class="proj">
 						<div class="proj__thumb"><img src="images/projects/tabletop-workspace/battle-map.jpg" alt="Tabletop Campaign Workspace: combat tracker, battle map and game log" width="1440" height="900" loading="lazy" style="object-position:center" /></div>
 						<div class="proj__body">
 							<h3 class="proj__title"><a class="proj__link" href="projects/tabletop-workspace.html">Tabletop Campaign Workspace<i class="fas fa-arrow-right proj__arrow" aria-hidden="true"></i><span class="badge">Live demo</span></a></h3>
@@ -736,14 +752,6 @@
 							<h3 class="proj__title"><a class="proj__link" href="projects/pet-monitor-live.html">Pet Monitor Live<i class="fas fa-arrow-right proj__arrow" aria-hidden="true"></i><span class="badge">Live demo</span></a></h3>
 							<p class="proj__desc">My capstone's app only showed raw, latest-only readings <span class="to" aria-hidden="true">→</span><span class="sr-only">Result:</span> a validated ingest API with calibration to real units, visit detection, alerts, SQLite history and a live WebSocket dashboard. 52 tests.</p>
 							<ul class="tags" aria-label="Technologies"><li>Node.js</li><li>WebSockets</li><li>SQLite</li><li>Python</li></ul>
-						</div>
-					</li>
-					<li class="proj">
-						<div class="proj__thumb"><img src="images/projects/myousik-fullstack/home.jpg" alt="Myousik 2.0 home page" width="1440" height="900" loading="lazy" /></div>
-						<div class="proj__body">
-							<h3 class="proj__title"><a class="proj__link" href="projects/music-website.html">Myousik 2.0: Full-Stack Music App<i class="fas fa-arrow-right proj__arrow" aria-hidden="true"></i></a></h3>
-							<p class="proj__desc">Our team's music site looked like an app but saved nothing <span class="to" aria-hidden="true">→</span><span class="sr-only">Result:</span> a REST API on SQLite with hashed-password sessions, song CRUD and reorderable playlists. 37 API tests, 1 runtime dependency.</p>
-							<ul class="tags" aria-label="Technologies"><li>Express</li><li>SQLite</li><li>REST API</li></ul>
 						</div>
 					</li>
 					<li class="proj">
@@ -762,18 +770,12 @@
 							<ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Backprop</li><li>AdamW</li></ul>
 						</div>
 					</li>
-					<li class="proj">
-						<div class="proj__thumb"><img src="images/projects/minic-compiler/compiler-asm.jpg" alt="Mini-C compiler demo with generated MIPS assembly" width="1440" height="900" loading="lazy" /></div>
-						<div class="proj__body">
-							<h3 class="proj__title"><a class="proj__link" href="projects/minic-compiler.html">Mini-C Compiler → my MIPS CPU<i class="fas fa-arrow-right proj__arrow" aria-hidden="true"></i><span class="badge">Live demo</span></a></h3>
-							<p class="proj__desc">I wanted to see how high-level code becomes assembly <span class="to" aria-hidden="true">→</span><span class="sr-only">Result:</span> a lexer, parser, optimiser and MIPS code generator whose output runs on my own emulator. Optimised code executes 11.7% fewer instructions. 91 tests.</p>
-							<ul class="tags" aria-label="Technologies"><li>Compilers</li><li>MIPS</li><li>JavaScript</li></ul>
-						</div>
-					</li>
 				</ul>
 
 				<h3 class="subhead">Earlier work</h3>
 				<ul class="earlier">
+					<li><a href="projects/minic-compiler.html"><span class="earlier__name">Mini-C Compiler<span class="earlier__live">· Live</span></span><span class="earlier__tags">JavaScript · MIPS</span><span class="earlier__desc">Lexer, parser, optimiser and MIPS code generator that targets my own emulator · 91 tests</span></a></li>
+					<li><a href="projects/music-website.html"><span class="earlier__name">Myousik 2.0: Full-Stack Music App</span><span class="earlier__tags">Express · SQLite</span><span class="earlier__desc">REST API with sessions, song CRUD and reorderable playlists · 37 API tests</span></a></li>
 					<li><a href="projects/logic-sim.html"><span class="earlier__name">Digital Logic Simulator<span class="earlier__live">· Live</span></span><span class="earlier__tags">JavaScript · SVG</span><span class="earlier__desc">Event-driven simulator with gate delays, 0/1/X logic and reusable chips · 67 tests</span></a></li>
 					<li><a href="projects/pid-lab.html"><span class="earlier__name">PID Control Lab<span class="earlier__live">· Live</span></span><span class="earlier__tags">C99 · JavaScript</span><span class="earlier__desc">Tune PID controllers against five simulated systems, with relay autotuning</span></a></li>
 					<li><a href="projects/mips-simulator.html"><span class="earlier__name">MIPS Emulator<span class="earlier__live">· Live</span></span><span class="earlier__tags">JavaScript</span><span class="earlier__desc">Two-pass assembler and step-through CPU with 50+ instructions · 61 tests</span></a></li>

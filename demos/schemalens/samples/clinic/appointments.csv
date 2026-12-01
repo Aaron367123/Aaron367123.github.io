@@ -1,0 +1,601 @@
+appointment_id,patient_id,provider_id,location_id,appt_date,status,reason
+50001,1012,2,2,2024-04-27,Completed,Rash
+50002,1133,4,4,2024-08-20,No-show,Lab results
+50003,1014,4,4,2024-07-08,Completed,Medication review
+50004,1023,1,4,2023-09-06,Completed,Medication review
+50005,1143,11,2,2023-04-02,Cancelled,Annual physical
+50006,1061,4,3,2023-06-18,No-show,Medication review
+50007,1072,3,4,2024-10-23,Booked,Follow-up
+50008,1005,12,2,2023-12-19,Completed,Rash
+50009,1133,12,2,2023-09-07,Cancelled,Back pain
+50010,1083,9,1,2023-06-29,Cancelled,Annual physical
+50011,1001,12,4,2024-01-24,Completed,Back pain
+50012,1108,6,3,2024-11-17,No-show,Follow-up
+50013,1152,5,2,2023-01-22,Booked,Follow-up
+50014,1097,10,2,2023-09-08,Completed,Cough
+50015,1137,6,2,2023-01-11,Completed,Back pain
+50016,1118,4,4,2024-08-27,Completed,Lab results
+50017,1041,11,4,09/13/2024,No-show,Follow-up
+50018,1018,10,3,2023-05-11,Completed,Annual physical
+50019,1105,8,3,2023-09-16,Completed,Annual physical
+50020,1098,1,4,2024-10-10,Booked,Rash
+50021,1032,6,4,2023-04-09,Completed,Lab results
+50022,1018,8,4,2024-01-30,Completed,Back pain
+50023,1077,12,4,2023-09-14,Cancelled,Medication review
+50024,1076,2,1,2023-11-17,Completed,Annual physical
+50025,1055,7,2,2023-10-29,Booked,Lab results
+50026,1084,4,4,2023-06-19,Completed,Annual physical
+50027,1154,9,4,2023-12-10,Booked,Annual physical
+50028,1158,9,4,2024-07-16,Completed,Back pain
+50029,1068,4,2,2023-12-22,cancelled,Rash
+50030,1078,10,2,2023-02-08,Booked,Cough
+50031,1044,10,2,2024-03-16,Booked,Medication review
+50032,1097,11,1,2024-10-13,Cancelled,Rash
+50033,1079,9,3,2023-02-07,No-show,Rash
+50034,1077,12,3,02/28/2024,Completed,Lab results
+50035,1158,6,4,2024-06-02,Completed,Rash
+50036,1057,9,4,2023-01-14,Cancelled,Medication review
+50037,1160,9,4,2024-01-08,Completed,Cough
+50038,1008,4,2,2023-04-20,Completed,Medication review
+50039,1159,3,4,2024-02-08,Cancelled,Rash
+50040,1049,9,1,2024-01-18,Completed,Follow-up
+50041,1030,2,4,2023-08-11,CANCELLED,Rash
+50042,1089,11,1,2024-10-13,No-show,Medication review
+50043,1061,1,1,2023-11-25,Completed,Follow-up
+50044,1088,8,4,2024-11-05,Completed,Follow-up
+50045,1028,8,3,2023-07-15,No-show,Rash
+50046,1047,6,2,2023-05-08,Completed,Annual physical
+50047,1114,9,4,2024-04-22,Completed,Lab results
+50048,1034,11,4,2023-04-04,Completed,Medication review
+50049,1017,1,4,2024-03-28,Cancelled,Medication review
+50050,1090,7,2,2023-04-11,Completed,Medication review
+50051,1018,9,2,09/19/2023,Booked,Medication review
+50052,1028,1,2,2023-12-25,Completed,Rash
+50053,1156,7,1,2023-11-11,Completed,Back pain
+50054,1058,7,1,2024-01-09,Completed,Rash
+50055,1159,7,3,2023-09-28,Completed,Annual physical
+50056,1155,9,4,2024-06-20,Completed,Cough
+50057,1009,5,4,2024-07-22,No-show,Cough
+50058,1106,12,4,2023-09-24,completed,Annual physical
+50059,1092,5,3,2024-06-13,Completed,Follow-up
+50060,1156,4,3,2023-09-10,Completed,Back pain
+50061,1082,11,3,2024-10-15,Completed,Medication review
+50062,1109,10,4,2024-09-18,Cancelled,Back pain
+50063,1028,11,4,2024-01-17,Cancelled,Rash
+50064,1084,6,1,2024-08-06,Cancelled,Lab results
+50065,1092,6,3,2024-01-31,Booked,Lab results
+50066,1123,7,4,2023-01-11,Completed,Follow-up
+50067,1155,5,1,2023-01-24,Booked,Follow-up
+50068,1085,7,3,03/18/2024,Completed,Lab results
+50069,1066,4,1,2023-01-03,Completed,Follow-up
+50070,1059,12,3,2023-06-30,Completed,Lab results
+50071,1159,2,1,2024-07-06,Cancelled,Cough
+50072,1033,4,1,2023-04-21,Cancelled,Back pain
+50073,1018,10,4,2023-04-18,Completed,Follow-up
+50074,1036,12,1,2024-03-27,No-show,Lab results
+50075,1074,9,4,2024-02-23,Completed,Annual physical
+50076,1014,3,3,2024-02-29,Completed,Back pain
+50077,1138,7,1,2023-06-18,No-show,Follow-up
+50078,1117,8,4,2024-08-10,Cancelled,Back pain
+50079,1038,2,2,2023-01-01,Completed,Medication review
+50080,1050,8,2,2023-10-04,Booked,Annual physical
+50081,1083,5,1,2023-06-13,Booked,Follow-up
+50082,1050,2,3,2024-04-22,CANCELLED,Medication review
+50083,1020,10,1,2023-01-11,Completed,Cough
+50084,1142,6,3,2023-08-13,Completed,Follow-up
+50085,1078,2,1,07/05/2024,No-show,Back pain
+50086,1058,6,2,2024-04-20,No-show,Annual physical
+50087,1039,5,1,2023-07-18,no-show,Medication review
+50088,1065,8,3,2024-08-25,Booked,Annual physical
+50089,1049,8,1,2023-07-02,Completed,Back pain
+50090,1153,5,1,2023-05-19,No-show,Rash
+50091,1089,5,4,2023-08-20,Booked,Back pain
+50092,1009,5,4,2023-11-09,Completed,Medication review
+50093,1027,2,3,2023-08-01,Completed,Back pain
+50094,1107,6,3,2023-03-15,Cancelled,Cough
+50095,1034,5,4,2023-02-18,Completed,Follow-up
+50096,1052,9,1,2024-10-31,Completed,Follow-up
+50097,1081,11,3,2023-07-26,Completed,Follow-up
+50098,1065,7,3,2024-05-25,No-show,Rash
+50099,1158,6,4,2023-08-13,Completed,Back pain
+50100,1126,11,3,2024-03-15,Completed,Lab results
+50101,1093,5,3,2023-07-26,No-show,Lab results
+50102,1104,11,1,07/04/2024,Completed,Medication review
+50103,1120,11,1,2024-11-29,Completed,Medication review
+50104,1038,7,1,2024-11-06,Cancelled,Back pain
+50105,1092,2,2,2023-05-05,Completed,Medication review
+50106,1058,5,2,2024-10-22,Completed,Medication review
+50107,1003,12,4,2023-05-05,Completed,Cough
+50108,1045,3,2,2024-02-08,Booked,Back pain
+50109,1155,5,4,2023-11-05,Completed,Cough
+50110,1109,7,2,2024-03-22,No-show,Follow-up
+50111,1102,4,4,2024-01-20,Completed,Cough
+50112,1082,12,3,2023-09-02,Booked,Rash
+50113,1023,5,2,2023-07-19,Booked,Follow-up
+50114,1118,12,2,2023-06-30,Completed,Cough
+50115,1160,8,1,2024-02-21,Cancelled,Cough
+50116,1075,1,3,2023-04-04,booked,Lab results
+50117,1119,2,4,2023-12-11,Booked,Rash
+50118,1131,6,4,2024-03-17,Booked,Follow-up
+50119,1031,12,1,10/14/2023,Completed,Rash
+50120,1034,10,3,2023-09-11,Completed,Annual physical
+50121,1068,5,1,2024-09-20,Booked,Back pain
+50122,1073,5,4,2023-06-24,No-show,Cough
+50123,1118,12,1,2024-06-14,BOOKED,Lab results
+50124,1141,5,4,2023-05-12,Completed,Follow-up
+50125,1046,10,3,2024-02-05,Completed,Medication review
+50126,1144,9,1,2023-01-08,Booked,Follow-up
+50127,1015,1,3,2023-01-17,Booked,Back pain
+50128,1034,8,1,2023-01-20,Completed,Lab results
+50129,1005,8,1,2024-08-30,Completed,Annual physical
+50130,1153,4,2,2023-06-09,Cancelled,Follow-up
+50131,1096,4,1,2024-04-08,Completed,Cough
+50132,1135,8,1,2024-05-30,Cancelled,Medication review
+50133,1103,5,4,2023-03-21,Completed,Annual physical
+50134,1092,1,2,2023-03-27,Completed,Follow-up
+50135,1063,1,1,2024-06-07,Completed,Lab results
+50136,1079,4,1,01/06/2023,Booked,Follow-up
+50137,1080,4,4,2023-06-20,Cancelled,Follow-up
+50138,1111,6,3,2024-05-19,Completed,Annual physical
+50139,1152,2,2,2023-09-08,Completed,Medication review
+50140,1113,12,1,2023-02-13,No-show,Lab results
+50141,1039,8,1,2024-09-08,Cancelled,Lab results
+50142,1087,12,2,2024-05-25,No-show,Rash
+50143,1159,10,1,2023-06-23,Completed,Back pain
+50144,1049,1,2,2023-07-21,Cancelled,Medication review
+50145,1026,2,3,2024-06-08,cancelled,Rash
+50146,1031,10,1,2023-05-19,No-show,Cough
+50147,1126,7,4,2023-01-24,Booked,Lab results
+50148,1088,9,3,2023-11-18,Completed,Follow-up
+50149,1109,6,1,2024-02-09,Completed,Medication review
+50150,1128,3,3,2024-02-29,No-show,Rash
+50151,1119,9,1,2023-07-20,Completed,Annual physical
+50152,1069,11,2,2023-05-02,Cancelled,Medication review
+50153,1068,7,4,08/18/2023,Booked,Lab results
+50154,1039,10,1,2024-06-13,Completed,Back pain
+50155,1157,9,2,2023-06-28,Completed,Back pain
+50156,1080,3,1,2023-06-08,Booked,Back pain
+50157,1076,3,2,2023-05-20,Cancelled,Medication review
+50158,1007,11,3,2024-11-30,No-show,Follow-up
+50159,1098,2,4,2023-03-03,Booked,Follow-up
+50160,1077,2,4,2023-05-06,Completed,Rash
+50161,1014,4,2,2023-04-18,Completed,Cough
+50162,1046,6,4,2024-01-29,No-show,Back pain
+50163,1050,9,2,2024-10-22,Cancelled,Medication review
+50164,1102,9,2,2023-02-03,BOOKED,Follow-up
+50165,1151,2,2,2024-02-17,Booked,Follow-up
+50166,1049,7,1,2024-06-25,Completed,Medication review
+50167,1011,3,2,2023-01-21,Completed,Rash
+50168,1104,10,3,2024-08-16,Cancelled,Annual physical
+50169,1067,8,3,2023-08-15,Completed,Lab results
+50170,1102,1,1,11/23/2023,Completed,Annual physical
+50171,1093,12,1,2023-05-03,Completed,Medication review
+50172,1050,12,4,2024-05-11,Completed,Follow-up
+50173,1032,4,2,2023-06-23,Completed,Back pain
+50174,1094,6,3,2023-03-16,cancelled,Follow-up
+50175,1153,7,1,2024-07-23,Booked,Lab results
+50176,1027,4,1,2023-11-29,Completed,Medication review
+50177,1020,11,1,2023-02-12,Completed,Annual physical
+50178,1046,3,1,2023-12-26,Completed,Cough
+50179,1041,12,1,2023-01-02,Completed,Follow-up
+50180,1070,10,3,2024-06-28,Completed,Lab results
+50181,1030,5,1,2024-06-06,Completed,Rash
+50182,1005,4,4,2024-06-25,Completed,Back pain
+50183,1017,3,1,2023-08-21,Completed,Back pain
+50184,1034,4,4,2023-07-09,Completed,Annual physical
+50185,1126,8,4,2024-06-29,Cancelled,Follow-up
+50186,1075,5,2,2023-01-13,Completed,Cough
+50187,1100,6,3,06/16/2024,Booked,Back pain
+50188,1039,8,4,2023-09-20,Completed,Cough
+50189,1019,3,4,2024-10-12,Booked,Cough
+50190,1066,7,4,2024-10-09,Cancelled,Follow-up
+50191,1071,4,2,2024-04-23,Completed,Medication review
+50192,1014,6,1,2024-11-08,Completed,Cough
+50193,1148,8,1,2024-02-08,Completed,Rash
+50194,1106,7,3,2023-02-19,Completed,Back pain
+50195,1057,9,4,2023-08-22,Completed,Lab results
+50196,1155,9,4,2023-06-20,Cancelled,Medication review
+50197,1028,10,4,2023-01-11,No-show,Cough
+50198,1066,10,3,2023-10-21,Cancelled,Lab results
+50199,1012,3,1,2023-09-07,Cancelled,Cough
+50200,1107,3,4,2024-07-06,Completed,Medication review
+50201,1002,7,4,2024-05-03,Completed,Cough
+50202,1021,5,1,2024-02-23,Booked,Medication review
+50203,1144,1,2,2024-06-20,completed,Rash
+50204,1111,1,4,06/25/2023,Completed,Medication review
+50205,1147,12,4,2023-12-07,COMPLETED,Follow-up
+50206,1029,10,4,2023-01-07,Completed,Medication review
+50207,1006,9,2,2023-01-31,Completed,Annual physical
+50208,1004,2,4,2024-05-20,Completed,Rash
+50209,1038,5,3,2024-09-24,No-show,Annual physical
+50210,1128,1,4,2024-06-12,Completed,Back pain
+50211,1040,4,1,2023-10-11,Completed,Lab results
+50212,1120,7,4,2024-03-25,Completed,Cough
+50213,1054,4,1,2023-06-19,Booked,Medication review
+50214,1122,10,2,2024-03-26,Cancelled,Follow-up
+50215,1074,6,2,2023-04-04,Booked,Lab results
+50216,1075,11,4,2023-11-03,Cancelled,Medication review
+50217,1035,3,1,2024-10-18,Completed,Rash
+50218,1152,4,2,2024-08-12,Completed,Annual physical
+50219,1019,7,4,2023-05-11,Booked,Rash
+50220,1107,3,4,2024-08-27,Completed,Lab results
+50221,1023,4,1,08/14/2023,No-show,Annual physical
+50222,1145,8,1,2023-10-07,Booked,Cough
+50223,1008,11,3,2024-11-17,Completed,Annual physical
+50224,1158,8,3,2023-07-05,Completed,Annual physical
+50225,1087,8,2,2024-01-30,Completed,Medication review
+50226,1025,7,2,2024-05-14,Booked,Cough
+50227,1084,1,4,2023-06-04,Cancelled,Back pain
+50228,1067,2,1,2023-11-19,Completed,Cough
+50229,1096,7,1,2024-09-18,Completed,Lab results
+50230,1147,11,3,2024-03-16,Completed,Cough
+50231,1012,11,3,2023-01-29,Cancelled,Back pain
+50232,1134,5,1,2023-11-28,completed,Follow-up
+50233,1029,2,3,2023-08-01,Completed,Medication review
+50234,1011,1,2,2023-09-22,Booked,Medication review
+50235,1131,6,4,2023-03-15,No-show,Follow-up
+50236,1004,2,3,2023-03-14,Completed,Back pain
+50237,1074,7,1,2023-09-27,Completed,Cough
+50238,1027,6,2,12/30/2023,Cancelled,Rash
+50239,1035,11,2,2023-03-12,Completed,Cough
+50240,1075,1,2,2024-08-08,Booked,Back pain
+50241,1017,9,1,2024-07-17,Booked,Cough
+50242,1150,4,1,2024-09-10,Completed,Lab results
+50243,1077,8,2,2023-07-03,Completed,Annual physical
+50244,1098,8,3,2024-10-23,No-show,Lab results
+50245,1025,6,3,2024-03-03,No-show,Annual physical
+50246,1069,5,1,2024-04-17,COMPLETED,Cough
+50247,1150,9,1,2023-10-01,No-show,Back pain
+50248,1097,9,3,2024-01-14,Completed,Medication review
+50249,1036,9,3,2023-12-02,Completed,Cough
+50250,1112,7,2,2023-03-19,No-show,Cough
+50251,1008,7,1,2024-10-22,Completed,Annual physical
+50252,1096,1,4,2024-05-21,Completed,Rash
+50253,1074,11,4,2023-06-11,Cancelled,Back pain
+50254,1160,2,3,2024-07-07,Booked,Back pain
+50255,1054,8,1,09/10/2023,Completed,Cough
+50256,1057,5,4,2023-01-29,Cancelled,Medication review
+50257,1114,11,4,2024-01-31,Completed,Back pain
+50258,1146,1,3,2023-03-16,No-show,Back pain
+50259,1070,7,1,2023-03-18,No-show,Lab results
+50260,1060,5,1,2024-10-28,Booked,Lab results
+50261,1110,6,4,2024-09-21,booked,Annual physical
+50262,1027,10,3,2023-10-04,Completed,Cough
+50263,1104,1,4,2023-04-24,No-show,Lab results
+50264,1090,9,1,2024-01-27,Cancelled,Medication review
+50265,1038,7,4,2023-10-14,Booked,Cough
+50266,1020,1,2,2023-06-24,Completed,Rash
+50267,1069,3,3,2024-07-15,Completed,Lab results
+50268,1142,11,3,2023-01-23,Completed,Back pain
+50269,1120,8,1,2024-09-21,Booked,Lab results
+50270,1125,9,4,2024-01-23,No-show,Rash
+50271,1065,10,4,2024-08-08,No-show,Lab results
+50272,1031,8,3,05/16/2024,No-show,Cough
+50273,1126,7,1,2023-12-14,Cancelled,Back pain
+50274,1096,11,2,2024-01-04,Completed,Lab results
+50275,1106,9,4,2024-05-15,Completed,Rash
+50276,1087,7,2,2023-07-12,Completed,Cough
+50277,1078,2,4,2024-06-15,Cancelled,Medication review
+50278,1067,7,3,2024-06-17,Completed,Follow-up
+50279,1052,2,1,2023-05-23,Completed,Medication review
+50280,1044,1,2,2023-05-22,No-show,Lab results
+50281,1084,1,3,2024-04-12,Completed,Rash
+50282,1011,8,3,2024-05-01,Cancelled,Back pain
+50283,1078,10,1,2023-12-28,Cancelled,Follow-up
+50284,1029,10,2,2024-01-30,No-show,Rash
+50285,1055,3,4,2024-06-27,Completed,Follow-up
+50286,1124,2,3,2023-10-15,Completed,Annual physical
+50287,1082,6,2,2023-05-03,COMPLETED,Medication review
+50288,1132,7,4,2024-04-08,Completed,Medication review
+50289,1079,5,4,05/09/2024,Completed,Annual physical
+50290,1036,3,3,2023-08-18,completed,Cough
+50291,1035,8,1,2024-07-17,Cancelled,Annual physical
+50292,1045,5,1,2024-04-03,Completed,Cough
+50293,1058,7,3,2023-02-10,No-show,Annual physical
+50294,1134,4,1,2023-06-13,Completed,Cough
+50295,1055,10,1,2023-07-21,Completed,Lab results
+50296,1132,2,3,2023-07-31,No-show,Back pain
+50297,1158,5,3,2023-12-08,Cancelled,Follow-up
+50298,1084,7,2,2024-07-03,Cancelled,Lab results
+50299,1121,6,2,2023-03-18,Completed,Follow-up
+50300,1077,7,3,2024-10-12,Completed,Follow-up
+50301,1021,12,4,2024-11-25,Booked,Annual physical
+50302,1101,9,2,2024-10-01,Completed,Cough
+50303,1157,8,1,2023-03-02,Completed,Follow-up
+50304,1093,7,3,2023-05-30,No-show,Back pain
+50305,1149,1,3,2023-11-09,Cancelled,Cough
+50306,1024,4,1,10/07/2024,No-show,Follow-up
+50307,1010,5,4,2024-04-08,Completed,Cough
+50308,1094,3,2,2023-12-03,Cancelled,Annual physical
+50309,1069,9,2,2024-06-18,No-show,Follow-up
+50310,1044,12,3,2023-06-02,Cancelled,Cough
+50311,1157,10,2,2023-02-04,No-show,Annual physical
+50312,1061,4,1,2024-05-29,Completed,Lab results
+50313,1088,1,4,2024-08-29,Booked,Follow-up
+50314,1158,8,3,2023-05-11,Completed,Cough
+50315,1060,9,2,2023-12-04,Completed,Lab results
+50316,1068,5,3,2023-10-18,Cancelled,Back pain
+50317,1090,10,3,2023-03-23,No-show,Lab results
+50318,1093,4,2,2024-09-27,Booked,Rash
+50319,1139,1,2,2023-03-30,cancelled,Back pain
+50320,1105,4,4,2023-04-04,Booked,Annual physical
+50321,1003,8,3,2024-11-01,Completed,Annual physical
+50322,1106,6,4,2024-06-06,Completed,Rash
+50323,1105,12,1,02/23/2023,Completed,Back pain
+50324,1142,11,4,2023-08-11,Booked,Medication review
+50325,1030,4,2,2023-05-29,Completed,Lab results
+50326,1088,12,2,2024-04-29,Completed,Medication review
+50327,1010,1,1,2024-04-27,Completed,Rash
+50328,1013,3,4,2024-07-04,CANCELLED,Medication review
+50329,1058,5,3,2023-05-15,Cancelled,Cough
+50330,1041,4,4,2024-05-20,Completed,Back pain
+50331,1142,4,1,2023-01-12,Completed,Follow-up
+50332,1075,3,4,2023-04-15,Cancelled,Follow-up
+50333,1071,3,3,2024-11-27,Completed,Follow-up
+50334,1083,7,3,2023-06-03,Completed,Medication review
+50335,1103,6,2,2024-04-02,Booked,Medication review
+50336,1006,11,1,2024-01-08,No-show,Rash
+50337,1131,10,2,2023-12-22,No-show,Rash
+50338,1057,10,1,2023-06-11,No-show,Medication review
+50339,1122,2,2,2023-02-08,No-show,Follow-up
+50340,1115,1,4,12/17/2023,Cancelled,Follow-up
+50341,1031,7,4,2024-02-09,No-show,Medication review
+50342,1078,10,4,2023-10-02,Cancelled,Rash
+50343,1062,9,1,2024-05-26,Cancelled,Medication review
+50344,1117,1,2,2024-03-18,Booked,Cough
+50345,1033,6,4,2023-07-15,Cancelled,Back pain
+50346,1097,7,2,2023-02-14,Completed,Medication review
+50347,1086,8,3,2023-10-01,Booked,Follow-up
+50348,1085,8,2,2023-10-16,cancelled,Annual physical
+50349,1049,11,2,2024-04-14,Completed,Medication review
+50350,1100,5,3,2023-07-13,Completed,Medication review
+50351,1025,2,2,2024-07-26,Completed,Annual physical
+50352,1026,3,1,2024-05-02,No-show,Cough
+50353,1080,12,3,2023-01-08,Booked,Rash
+50354,1029,3,1,2024-01-17,Completed,Medication review
+50355,1130,8,3,2024-05-07,Completed,Cough
+50356,1052,2,4,2024-10-23,Booked,Annual physical
+50357,1108,2,2,05/06/2024,Completed,Lab results
+50358,1128,6,3,2023-06-12,Completed,Back pain
+50359,1110,8,3,2023-11-30,Completed,Lab results
+50360,1128,7,1,2023-05-12,Booked,Follow-up
+50361,1022,11,2,2023-05-23,Completed,Medication review
+50362,1100,10,4,2023-07-10,Cancelled,Annual physical
+50363,1108,7,4,2024-04-02,Booked,Medication review
+50364,1157,7,4,2024-05-07,Completed,Lab results
+50365,1051,5,1,2023-03-14,Cancelled,Rash
+50366,1132,1,2,2024-11-20,Completed,Lab results
+50367,1121,8,3,2024-08-02,Booked,Rash
+50368,1097,5,3,2023-06-14,Completed,Back pain
+50369,1160,5,4,2023-01-11,COMPLETED,Follow-up
+50370,1142,12,1,2023-11-15,Booked,Medication review
+50371,1141,10,3,2023-06-14,Cancelled,Cough
+50372,1010,10,4,2023-11-07,Completed,Lab results
+50373,1065,3,3,2023-11-01,Completed,Annual physical
+50374,1026,1,4,08/05/2024,Cancelled,Medication review
+50375,1063,6,2,2024-07-01,Cancelled,Cough
+50376,1029,5,4,2024-08-31,Completed,Follow-up
+50377,1136,2,2,2024-04-05,cancelled,Medication review
+50378,1087,10,4,2023-02-15,Completed,Back pain
+50379,1152,3,2,2023-04-19,Cancelled,Medication review
+50380,1047,3,1,2023-10-22,No-show,Back pain
+50381,1115,8,4,2024-10-22,Completed,Cough
+50382,1087,11,2,2023-09-27,No-show,Rash
+50383,1068,3,2,2023-11-27,Completed,Back pain
+50384,1088,5,2,2023-01-26,Booked,Lab results
+50385,1084,8,4,2023-03-28,No-show,Lab results
+50386,1012,5,2,2023-10-05,Completed,Rash
+50387,1023,2,4,2024-03-29,Completed,Rash
+50388,1050,6,4,2024-09-05,No-show,Rash
+50389,1026,2,1,2024-03-21,Completed,Cough
+50390,1130,4,3,2023-04-26,Completed,Lab results
+50391,1048,9,4,10/19/2023,Cancelled,Cough
+50392,1052,6,1,2023-02-08,Completed,Annual physical
+50393,1157,12,4,2024-05-17,Booked,Cough
+50394,1116,9,4,2023-11-11,No-show,Rash
+50395,1022,2,1,2023-02-07,Booked,Rash
+50396,1026,4,2,2023-02-15,Completed,Follow-up
+50397,1157,7,3,2023-07-30,Completed,Lab results
+50398,1069,2,2,2024-05-26,Cancelled,Annual physical
+50399,1128,9,4,2024-03-14,Completed,Lab results
+50400,1045,5,3,2023-02-07,Booked,Lab results
+50401,1064,7,1,2023-07-26,Completed,Rash
+50402,1142,5,2,2023-04-08,Completed,Annual physical
+50403,1114,1,1,2024-02-12,Completed,Annual physical
+50404,1022,1,4,2023-07-07,Booked,Medication review
+50405,1110,1,3,2023-04-28,Completed,Cough
+50406,1145,12,2,2024-10-10,completed,Rash
+50407,1034,8,1,2023-12-05,Completed,Follow-up
+50408,1065,8,4,02/24/2024,Completed,Follow-up
+50409,1033,12,2,2024-03-11,Completed,Cough
+50410,1147,11,1,2023-04-02,COMPLETED,Follow-up
+50411,1070,3,1,2024-01-28,Booked,Annual physical
+50412,1044,9,2,2023-12-12,Booked,Back pain
+50413,1035,7,2,2024-05-01,Completed,Annual physical
+50414,1149,6,1,2023-05-23,No-show,Follow-up
+50415,1013,5,2,2023-06-23,No-show,Cough
+50416,1078,5,2,2023-06-13,Completed,Follow-up
+50417,1059,12,4,2023-11-21,Cancelled,Annual physical
+50418,1027,4,3,2023-01-15,No-show,Medication review
+50419,1145,7,1,2024-08-12,No-show,Rash
+50420,1084,10,3,2023-07-18,Completed,Cough
+50421,1037,2,1,2023-05-01,Booked,Lab results
+50422,1029,8,2,2024-02-25,No-show,Rash
+50423,1084,2,3,2023-09-27,Completed,Medication review
+50424,1119,7,1,2023-07-07,Completed,Follow-up
+50425,1048,12,1,11/25/2024,Completed,Medication review
+50426,1141,6,3,2023-09-29,Completed,Rash
+50427,1066,10,3,2024-10-10,Completed,Medication review
+50428,1014,5,1,2024-06-17,Completed,Rash
+50429,1138,10,3,2023-08-13,Booked,Annual physical
+50430,1152,2,1,2023-11-12,No-show,Rash
+50431,1001,2,3,2024-05-15,Completed,Medication review
+50432,1140,10,2,2023-09-26,No-show,Follow-up
+50433,1075,12,1,2023-02-01,Completed,Rash
+50434,1006,4,3,2023-12-19,Booked,Back pain
+50435,1009,2,4,2023-03-08,no-show,Cough
+50436,1037,4,3,2023-03-02,Completed,Medication review
+50437,1135,1,2,2023-10-08,Completed,Cough
+50438,1009,5,1,2024-04-16,Cancelled,Cough
+50439,1033,8,4,2023-11-03,No-show,Follow-up
+50440,1086,7,3,2023-08-25,Completed,Medication review
+50441,1038,1,1,2024-11-27,Booked,Follow-up
+50442,1025,8,3,01/21/2023,No-show,Annual physical
+50443,1012,12,1,2024-05-25,Completed,Back pain
+50444,1030,4,4,2023-12-19,Booked,Rash
+50445,1026,8,2,2023-01-14,Completed,Medication review
+50446,1032,3,3,2024-04-24,Completed,Back pain
+50447,1082,5,1,2024-08-19,No-show,Cough
+50448,1096,12,2,2023-05-25,No-show,Back pain
+50449,1023,4,1,2023-07-13,Completed,Follow-up
+50450,1040,12,3,2024-03-13,Completed,Follow-up
+50451,1144,7,3,2023-04-29,NO-SHOW,Back pain
+50452,1053,7,4,2024-02-08,Completed,Lab results
+50453,1031,5,4,2023-08-07,Completed,Back pain
+50454,1092,11,4,2024-03-02,Booked,Rash
+50455,1150,2,4,2024-01-04,Booked,Rash
+50456,1071,4,2,2024-03-09,Completed,Follow-up
+50457,1011,3,3,2024-05-25,Cancelled,Lab results
+50458,1125,11,1,2023-11-28,Completed,Rash
+50459,1015,4,1,02/02/2023,No-show,Annual physical
+50460,1075,10,2,2024-01-13,Completed,Cough
+50461,1039,6,1,2024-09-24,Cancelled,Medication review
+50462,1120,10,3,2024-03-31,Completed,Cough
+50463,1005,5,2,2024-01-04,Completed,Rash
+50464,1027,7,3,2023-12-15,no-show,Back pain
+50465,1020,12,3,2023-02-06,Completed,Back pain
+50466,1010,2,2,2024-04-27,Completed,Annual physical
+50467,1142,9,3,2024-10-25,Completed,Lab results
+50468,1111,10,1,2024-10-05,Booked,Annual physical
+50469,1097,6,3,2023-09-01,Completed,Medication review
+50470,1039,9,3,2024-11-18,Cancelled,Back pain
+50471,1118,4,1,2023-05-11,Completed,Cough
+50472,1028,2,4,2024-03-14,Booked,Medication review
+50473,1097,6,2,2023-12-14,Completed,Medication review
+50474,1085,8,1,2023-04-02,Booked,Annual physical
+50475,1062,7,4,2024-10-27,Booked,Cough
+50476,1050,5,2,06/15/2024,Cancelled,Annual physical
+50477,1122,6,2,2024-03-10,No-show,Cough
+50478,1035,6,4,2024-05-23,Completed,Follow-up
+50479,1054,7,1,2023-09-17,No-show,Annual physical
+50480,1055,12,4,2024-05-18,Completed,Lab results
+50481,1020,8,3,2023-08-30,Completed,Back pain
+50482,1125,5,2,2023-03-20,Completed,Cough
+50483,1160,9,3,2023-05-02,No-show,Medication review
+50484,1136,11,2,2024-01-16,Completed,Lab results
+50485,1036,4,3,2024-06-27,Completed,Rash
+50486,1132,12,2,2024-09-24,Completed,Annual physical
+50487,1097,2,1,2024-09-30,Completed,Rash
+50488,1088,2,4,2023-04-13,Booked,Rash
+50489,1003,8,3,2023-05-23,Cancelled,Lab results
+50490,1037,3,1,2023-03-27,Cancelled,Cough
+50491,1068,4,3,2024-03-06,Completed,Lab results
+50492,1056,12,3,2024-12-01,NO-SHOW,Back pain
+50493,1147,5,4,01/27/2024,completed,Annual physical
+50494,1009,5,3,2024-01-04,Completed,Lab results
+50495,1129,11,2,2024-03-03,Completed,Annual physical
+50496,1057,9,4,2024-10-11,Booked,Follow-up
+50497,1106,6,4,2024-11-20,Completed,Back pain
+50498,1098,10,3,2023-11-04,Booked,Lab results
+50499,1003,4,3,2024-04-12,Completed,Annual physical
+50500,1080,7,4,2024-07-30,Completed,Annual physical
+50501,1103,9,1,2024-04-11,Booked,Follow-up
+50502,1109,8,2,2023-11-15,Completed,Back pain
+50503,1091,5,3,2024-08-02,Cancelled,Annual physical
+50504,1100,11,1,2024-06-24,Completed,Annual physical
+50505,1008,5,1,2024-03-14,Booked,Rash
+50506,1123,1,1,2023-03-31,Completed,Cough
+50507,1038,1,1,2023-10-05,No-show,Medication review
+50508,1084,12,2,2023-05-06,Completed,Rash
+50509,1063,10,2,2023-01-30,Booked,Cough
+50510,1023,1,3,01/12/2023,No-show,Follow-up
+50511,1084,5,3,2024-05-15,Completed,Back pain
+50512,1136,8,1,2024-01-31,Completed,Rash
+50513,1099,8,2,2023-10-04,Cancelled,Follow-up
+50514,1134,4,1,2023-10-11,Completed,Cough
+50515,1083,3,3,2023-08-21,Completed,Cough
+50516,1077,3,1,2023-03-25,Booked,Lab results
+50517,1025,5,1,2024-04-25,Booked,Cough
+50518,1082,9,2,2023-10-08,Completed,Lab results
+50519,1003,11,1,2023-10-16,Completed,Cough
+50520,1108,10,1,2024-06-30,Cancelled,Follow-up
+50521,1032,2,3,2023-05-17,Completed,Medication review
+50522,1137,11,3,2024-09-28,cancelled,Rash
+50523,1097,3,4,2023-09-23,Completed,Medication review
+50524,1029,7,3,2024-07-23,Booked,Follow-up
+50525,1109,10,4,2024-06-14,Completed,Rash
+50526,1007,8,3,2023-08-22,Completed,Rash
+50527,1160,10,4,09/23/2024,Completed,Rash
+50528,1088,1,3,2023-04-05,Completed,Cough
+50529,1106,9,4,2023-11-30,No-show,Cough
+50530,1140,12,4,2023-11-10,Booked,Follow-up
+50531,1145,4,3,2023-12-20,Cancelled,Rash
+50532,1028,8,3,2023-07-22,Completed,Annual physical
+50533,1141,10,4,2023-04-28,COMPLETED,Annual physical
+50534,1070,11,4,2024-04-12,Cancelled,Follow-up
+50535,1070,11,1,2023-03-03,Booked,Lab results
+50536,1067,12,1,2024-06-08,Cancelled,Back pain
+50537,1047,6,4,2023-10-07,Completed,Cough
+50538,1063,11,1,2024-06-18,Booked,Annual physical
+50539,1047,7,2,2024-05-21,Completed,Cough
+50540,1030,4,2,2024-09-23,Completed,Medication review
+50541,1022,8,2,2024-08-21,Completed,Lab results
+50542,1067,3,4,2023-08-28,Booked,Lab results
+50543,1136,1,2,2024-03-05,Cancelled,Back pain
+50544,1100,12,4,09/28/2023,Completed,Follow-up
+50545,1094,6,3,2024-05-16,Completed,Follow-up
+50546,1137,12,3,2023-03-31,No-show,Follow-up
+50547,1127,3,2,2023-08-23,No-show,Annual physical
+50548,1148,4,1,2023-05-07,Completed,Medication review
+50549,1011,12,3,2024-09-11,Completed,Medication review
+50550,1068,2,4,2024-10-20,Cancelled,Back pain
+50551,1107,2,3,2024-07-16,completed,Rash
+50552,1141,10,2,2023-12-20,Completed,Cough
+50553,1045,5,1,2023-08-09,Completed,Cough
+50554,1078,8,2,2023-03-09,No-show,Cough
+50555,1160,12,3,2023-06-22,No-show,Medication review
+50556,1054,2,2,2023-03-24,Completed,Medication review
+50557,1124,7,2,2024-08-23,Completed,Medication review
+50558,1013,8,4,2023-04-05,Completed,Back pain
+50559,1071,6,1,2023-09-16,Cancelled,Annual physical
+50560,1048,6,4,2024-09-17,Completed,Rash
+50561,1015,8,2,06/22/2024,Completed,Lab results
+50562,1100,9,3,2023-06-29,Completed,Lab results
+50563,1026,5,4,2023-12-16,Completed,Follow-up
+50564,1138,11,2,2023-01-31,Booked,Back pain
+50565,1045,4,2,2024-10-23,Completed,Back pain
+50566,1070,6,1,2023-11-18,Cancelled,Cough
+50567,1067,5,3,2023-08-14,Booked,Annual physical
+50568,1083,3,1,2023-09-13,Completed,Follow-up
+50569,1078,3,3,2024-10-23,Completed,Annual physical
+50570,1042,5,3,2023-04-05,Completed,Lab results
+50571,1102,11,2,2023-12-16,Completed,Back pain
+50572,1136,11,2,2023-05-27,Completed,Rash
+50573,1057,5,3,2024-05-15,Cancelled,Follow-up
+50574,1022,9,2,2023-06-28,COMPLETED,Annual physical
+50575,1043,10,1,2024-06-01,Completed,Medication review
+50576,1055,7,3,2023-01-19,Completed,Annual physical
+50577,1059,4,3,2024-08-17,Completed,Rash
+50578,1004,6,3,07/10/2024,Completed,Medication review
+50579,1151,5,3,2023-02-15,No-show,Cough
+50580,1063,11,2,2023-08-07,no-show,Rash
+50581,1150,5,1,2023-01-29,No-show,Medication review
+50582,1080,12,2,2023-11-14,Completed,Annual physical
+50583,1004,6,2,2024-03-31,Cancelled,Medication review
+50584,1066,5,4,2024-02-07,Completed,Lab results
+50585,1024,5,1,2024-05-06,No-show,Lab results
+50586,1069,5,4,2023-03-22,No-show,Follow-up
+50587,1106,3,4,2024-01-14,Completed,Rash
+50588,1022,6,2,2024-05-22,Completed,Follow-up
+50589,1099,6,1,2023-04-08,Cancelled,Follow-up
+50590,1087,7,1,2023-02-23,Booked,Annual physical
+50591,1022,2,1,2023-08-13,Completed,Follow-up
+50592,1067,10,3,2023-12-27,Completed,Lab results
+50593,1084,11,4,2024-08-13,No-show,Follow-up
+50594,1138,5,4,2023-03-12,Cancelled,Annual physical
+50595,1057,7,3,01/11/2023,No-show,Annual physical
+50596,1043,9,3,2024-08-30,Booked,Cough
+50597,1065,11,2,2024-01-25,Completed,Medication review
+50598,1002,1,4,2023-12-06,Completed,Annual physical
+50599,1001,10,1,2023-04-07,Completed,Cough
+50600,1026,3,3,2023-05-15,Completed,Lab results
